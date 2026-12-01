@@ -8,15 +8,11 @@ window.MASSAGENS=[["Facial Lift 30 min","35 €"],["Pescoço e ombros 30 min","3
 /* Horário de yoga: [dia, hora, aula, preço] */
 window.YOGA=[
   ["Segunda","17:30–18:30","Yoga Nidra com Paul","15 €"],
-  ["Terça","9:00–10:00","Free Yoga com Michelle Bavaresco (só hóspedes)","Grátis"],
   ["Quarta","8:00–9:15","Yoga Sādhanā com Mukta","15 €"],
   ["Quarta","9:30–10:45","Power Yoga com Sara Soldado","15 €"],
-  ["Quarta","11:15–12:30","Hatha Flow com Michelle Bavaresco","15 €"],
   ["Quarta","17:30–18:30","Yoga Nidra com Paul","15 €"],
-  ["Sexta","9:00–10:15","Hatha Flow com Michelle Bavaresco","15 €"],
   ["Sexta","11:00–12:15","Yoga Sādhanā com Mukta","15 €"],
   ["Sexta","17:30–18:30","Yoga Nidra com Paul","15 €"],
-  ["Sábado","9:00–10:15","Hatha Flow com Michelle Bavaresco","15 €"],
   ["Sábado","17:30–18:30","Yoga Nidra com Paul","15 €"]
 ];
 
@@ -32,14 +28,13 @@ window.MASSAGEM_DESC=[
 ];
 window.YOGA_DESC=[
   ["Power Yoga","Prática enérgica e intensa que junta posturas de força e movimento dinâmico. Aumenta a resistência, a força e a flexibilidade, com foco e clareza mental. Para quem procura um treino exigente, com atenção plena."],
-  ["Hatha Yoga / Hatha Flow","Prática clássica de posturas (asanas), controlo da respiração (pranayama) e movimento consciente. Trabalha flexibilidade, força e equilíbrio, com atenção ao alinhamento e à respiração. Para todos os níveis."],
   ["Yoga Sādhanā","Prática tradicional integrada de āsana dinâmico, mantra, prāṇāyāma e kriyā. Com raízes nos ensinamentos de Krishnamacharya e no Tantra clássico, privilegia o movimento firme e preciso com respiração consciente."],
   ["Yoga Nidra","Uma viagem guiada pelo Paul para um relaxamento mental, emocional e físico profundo. Ajuda a reencontrar os seus recursos interiores e a enfrentar os desafios com calma e clareza."]
 ];
 window.ALMA_REGRAS=[
   "Massagens de domingo a sexta-feira, reservadas com pelo menos 24 horas de antecedência, no site do Salema Eco Camp.",
-  "Yoga: reserve até às 18:00 da véspera, sujeito a disponibilidade. Máximo de 12 pessoas por aula; os tapetes são fornecidos.",
-  "Aulas pagas: 15 €, em dinheiro, diretamente ao professor. A Free Yoga de terça é só para hóspedes do Salema Eco Camp.",
+  "Yoga: reserve até às 17:30 da véspera, sujeito a disponibilidade. Máximo de 12 pessoas por aula; os tapetes são fornecidos.",
+  "Aulas pagas: 15 €, em dinheiro, diretamente ao professor.",
   "Se tiver alguma condição de saúde ou necessidade especial, indique-a ao reservar e diga-a ao professor ou terapeuta antes da sessão."
 ];
 window.MASSAGENS_URL="https://www.salemaecocamp.com/experiencia/massagens/";
@@ -1286,7 +1281,7 @@ window.PAO_NOTA = "A Eco Store aceita encomendas de pão e pastelaria para o dia
 
 window.GALERIAS = {
   restaurante: [["nazari-2.jpg","A esplanada ao anoitecer"],["nazari-9.jpg","A entrada do Nazari"],["nazari-10.jpg","A sala"],["nazari-4.jpg","Sob a buganvília"],["nazari-3.jpg","Pizza no forno a lenha"],["nazari-8.jpg","Poke bowls"],["nazari-7.jpg","Smoothies"],["nazari-5.jpg","A sala à noite"],["nazari-6.jpg","Recanto da esplanada"]],
-  alma: [["alma-yoga-meditacao.jpg","Aula de yoga no Alma Mater"],["alma-yoga-aula.jpg","Hatha Flow"]],
+  alma: [["alma-yoga-meditacao.jpg","Aula de yoga no Alma Mater"],["alma-yoga-aula.jpg","Aula de yoga"]],
   ser: [["ser-porta.jpg","A casa do SER"],["ser-plantacao.jpg","Plantação no parque"],["ser-angela-green-key.jpg","Ângela e o certificado Green Key"]],
   store: [["loja-cosmetica-cestos.jpg","Cosmética, cestos e calçado"],["loja-mercearia.jpg","Mercearia biológica"],["loja-entrada.jpg","Mantas e artesanato à entrada"]],
   atividades: [["ativ-ebike.jpg","Bicicletas elétricas"],["ativ-quiosque.jpg","Pranchas e fatos"]]
