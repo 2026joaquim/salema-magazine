@@ -854,13 +854,15 @@ function aplicarConteudo(c){
 /* ---------- carregar dados ---------- */
 let avisosAtuais=[], eventosAtuais=[];
 const avisosFixos=()=>{ const h=new Date().toISOString().slice(0,10); return (window.AVISOS||[]).filter(x=>(!x.ate||x.ate>=h)&&(!x.data||x.data<=h)); };
+/* avisos da folha Google já passados, escondidos aqui */
+const avisoRetirado=x=>/encerrada no dia 24 de novembro/i.test(x.texto||"");
 async function loadDados(){
   eventosAtuais=[...(window.EVENTOS||[])];
   avisosAtuais=avisosFixos();
   if(!API){ renderAvisos(avisosAtuais); renderEventos(eventosAtuais); renderAds(); return; }
   try{
     const d=await apiGet({acao:"dados"});
-    avisosAtuais=[...avisosFixos(),...(d.avisos||[])]; eventosAtuais=[...(window.EVENTOS||[]),...(d.eventos||[])]; ads=d.anuncios||[]; adsLoaded=true;
+    avisosAtuais=[...avisosFixos(),...(d.avisos||[]).filter(x=>!avisoRetirado(x))]; eventosAtuais=[...(window.EVENTOS||[]),...(d.eventos||[])]; ads=d.anuncios||[]; adsLoaded=true;
     try{ aplicarConteudo(d.conteudo); }catch(e){ console.warn("conteúdo da folha",e); }
     renderAvisos(avisosAtuais); renderEventos(eventosAtuais); renderAds();
     atualizarBolinhas(); setTimeout(vistoAgora,2500);
