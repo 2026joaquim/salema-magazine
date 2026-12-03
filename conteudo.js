@@ -159,6 +159,11 @@ window.EVENTOS=[
    descricao:"Crie a sua própria joia, uma peça única. Não é preciso experiência, só criatividade! Domingos, 6 e 20 de dezembro. Instagram: @sea_solis.",
    preco:"45 € por pessoa",
    contacto:{texto:"Informações e reservas por WhatsApp", wa:"+49 152 59466534"}},
+  {data:"2026-12-06", hora:"11:30", tipo:"Família", local:"Sala Alma Mater", banner:"banner-capoeira.jpg",
+   titulo:"Capoeira para famílias · domingo",
+   descricao:"Um espaço acolhedor onde pais e filhos se ligam através do jogo, do movimento e do ritmo. Para crianças de todas as idades, acompanhadas pelos pais. Com Sara Saggin.",
+   preco:"10 € por pessoa · lugares limitados",
+   contacto:{texto:"Reservar por telefone ou WhatsApp (Sara)", wa:"+39 347 425 2978"}},
   {data:"2026-12-10", hora:"9:15–10:15", tipo:"SER · Natureza · grátis", local:"Ponto de encontro: quadro informativo (info board)",
    titulo:"Observação de borboletas noturnas", cartaz:"evento-borboletas.jpg",
    descricao:"De manhã, vamos ver as borboletas noturnas (traças) que visitaram o parque durante a noite e conhecer melhor estes pequenos habitantes do vale. Para todas as idades.",
@@ -201,6 +206,7 @@ window.SHUTTLE_HORAS=["10:00","12:00","15:00","17:00"];
    "fim" (opcional): data e hora exatas em que deixa de aparecer, em hora de Portugal
    (no inverno escreve-se com Z no fim, ex.: "2026-11-11T19:00:00Z"; no verão, +01:00). */
 window.AVISOS=[
+  {data:"2026-12-04", ate:"2026-12-22", tipo:"info", setor:"Natal no Salema", texto:"Ofereça tempo: vouchers com preço fixo para uma estadia no Salema, para usar de novembro a março. Válidos 12 meses. Peça até 22/12, às 18h, para receber antes do Natal.", site:"https://www.salemaecocamp.com/ofereca-tempo/", siteTexto:"Ver vouchers"},
   {data:"2026-11-27", tipo:"info", setor:"Questionário académico", texto:"Participou ativamente em atividades culturais ou de natureza que beneficiam este lugar? Queremos ouvir a sua opinião. O questionário é anónimo, não pede dados pessoais e todas as respostas são usadas apenas para investigação académica.", site:"https://forms.cloud.microsoft/pages/responsepage.aspx?id=MQkPE_aguUSuhbnxbImtghbXE6yFrzdApl_MVNLFzTJUNVJSOVZHTFAwRzRDNTI1VFZXTVhISUg5Ry4u&origin=lprLink&route=shorturl", siteTexto:"Responder ao questionário"},
   {data:"2026-11-10", ate:"2026-11-12", tipo:"info", setor:"Algum fumo no ar", texto:"Nestes dias pode sentir algum fumo no parque. São queimadas controladas feitas pelos nossos vizinhos agricultores. Com as primeiras chuvas, é a altura das limpezas nos terrenos à volta. Não é uma situação habitual, está sob controlo e não representa qualquer perigo. Coisas da vida do campo! 🌾 Se tiver alguma dúvida, fale connosco na receção."},
   {data:"2026-11-08", ate:"2026-11-12", tipo:"info", setor:"Restaurante Nazari", texto:"O nosso Nazari tem uma nova ementa a partir de hoje: comida de conforto (comfort food) para os dias mais frescos. Tamboril com camarão, bochechas de porco, guisado de grão com damascos, novas pizzas e muito mais, com a pegada de carbono de cada prato. Veja em Reservar › Restaurante Nazari."}
