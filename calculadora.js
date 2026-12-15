@@ -36,7 +36,8 @@
   /* ---- regras ---- */
   const md = d => String(d.getUTCMonth()+1).padStart(2,"0") + "-" + String(d.getUTCDate()).padStart(2,"0");
   const dentro = (m, de, ate) => de <= ate ? (m >= de && m <= ate) : (m >= de || m <= ate);
-  function epoca(d){ const m = md(d); if (dentro(m,"08-01","08-31")) return 2; if (dentro(m,"06-01","07-31") || dentro(m,"09-01","10-15")) return 1; return 0; }
+  /* épocas (a partir de dezembro de 2026): alta = agosto; média = julho e setembro; baixa = 1 de outubro a 30 de junho */
+  function epoca(d){ const m = md(d); if (dentro(m,"08-01","08-31")) return 2; if (dentro(m,"07-01","07-31") || dentro(m,"09-01","09-30")) return 1; return 0; }
   const NOME_EPOCA = ["época baixa", "época média", "época alta"];
   const acsiValido = d => P.acsiPeriodos.some(([a,b]) => dentro(md(d), a, b));
 
@@ -99,8 +100,6 @@
     const saida = new Date(Date.UTC(y, m-1, d + n));
     $("#c-saida").textContent = "Saída: " + saida.toLocaleDateString("pt-PT", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
     const aloj = sel.value;
-    const tendas = ["tenda-p","tenda-g"].includes(aloj);
-    $("#c-ciclista").disabled = !tendas; if (!tendas) $("#c-ciclista").checked = false;
     const o = {chegada, n, aloj, luz: $("#c-luz").checked, acsi: $("#c-acsi").checked, ...est,
                familia: !$("#c-acsi").checked && (est.criancas + est.pequenos) >= 3};
     /* os descontos não se juntam: conta-se o que fica mais barato ao cliente */
@@ -137,7 +136,7 @@
     const msg = "Olá! Gostaria de reservar campismo no Salema Eco Camp.\n" +
       "Chegada: " + fmt(chegada) + " · Saída: " + fmt(saida) + " (" + n + " noites)\n" +
       "Pessoas: " + quem + "\n" +
-      "Alojamento: " + sel.options[sel.selectedIndex].text + "\n" +
+      "Parcela: " + sel.options[sel.selectedIndex].text + "\n" +
       (extras ? "Extras: " + extras + "\n" : "") +
       "Valor indicado na calculadora: " + eur(r.total);
     if (C.WHATSAPP_RECECAO) $("#r-wa").href = "https://wa.me/" + C.WHATSAPP_RECECAO.replace(/\D/g,"") + "?text=" + encodeURIComponent(msg);

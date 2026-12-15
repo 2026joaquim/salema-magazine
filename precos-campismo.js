@@ -1,11 +1,11 @@
 /* =====================================================================
    PREÇÁRIO DE CAMPISMO — usado pela calculadora (calculadora.html)
-   Fonte: salemaecocamp.com/tabela-de-precos-campismo (novembro 2026).
+   Fonte: Receção / Direção, 15 de dezembro de 2026 (preços das parcelas).
    Preços por noite, em euros. Para mudar um preço, muda só o número.
-   Épocas: baixa 16/10–31/05 · média 01/06–31/07 e 01/09–15/10 · alta 01/08–31/08
+   Épocas: baixa 01/10–30/06 · média 01/07–31/07 e 01/09–30/09 · alta 01/08–31/08
    ===================================================================== */
 window.PRECOS_CAMPISMO = {
-  atualizado: "16 de novembro de 2026",
+  atualizado: "15 de dezembro de 2026",
   //                         baixa  média  alta
   adulto:                   [6.00,  7.50,  8.20],
   crianca7a14:              [3.80,  4.60,  5.20],   // crianças dos 6 aos 11 anos (até aos 5 anos: grátis; a partir dos 12: adulto)
@@ -18,15 +18,12 @@ window.PRECOS_CAMPISMO = {
   acsi: 21.00,              // cartão ACSI / ADAC CampCard / Camping Key Europe, por noite
   // períodos do cartão ACSI (mês-dia, inclusive)
   acsiPeriodos: [["01-01","06-15"],["09-15","12-31"]],
+  // parcelas (preço da parcela por noite; pessoas, veículos, cães e eletricidade pagam-se à parte)
   alojamentos: [
-    {id:"tenda-p",  nome:"Tenda até 5 m²",                                   precos:[7.00, 8.20, 9.50]},
-    {id:"tenda-g",  nome:"Tenda com 5 m² ou mais",                           precos:[8.30, 10.20, 12.20]},
-    {id:"van-p",    nome:"Autocaravana, caravana ou van até 5 m",            precos:[7.00, 8.20, 9.50]},
-    {id:"van-m",    nome:"Autocaravana, caravana ou van de 5 a 7 m",         precos:[8.30, 10.20, 12.20]},
-    {id:"van-g",    nome:"Autocaravana ou caravana com 7 m ou mais",         precos:[9.60, 12.20, 14.90]},
-    {id:"grande",   nome:"Camião, autocarro ou tiny house",                  precos:[9.60, 12.20, 14.90]},
-    {id:"tejadilho",nome:"Tenda de tejadilho (no carro)",                    precos:[6.80, 8.00, 9.20]},
-    {id:"nenhum",   nome:"Sem alojamento (só pessoas ou visita)",            precos:[0, 0, 0]}
+    {id:"parcela-p",  nome:"Parcela pequena (15–20 m²)",   precos:[10.00, 12.50, 14.00]},
+    {id:"parcela-m",  nome:"Parcela média (30–40 m²)",     precos:[12.50, 15.00, 22.00]},
+    {id:"parcela-g",  nome:"Parcela grande (50–65 m²)",    precos:[16.00, 20.00, 24.00]},
+    {id:"parcela-xl", nome:"Parcela XL (mais de 65 m²)",   precos:[18.00, 25.00, 30.00]}
   ],
   // descontos
   estadaLonga: [
