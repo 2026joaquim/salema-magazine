@@ -41,8 +41,8 @@
   /* ---- regras ---- */
   const md = d => String(d.getUTCMonth()+1).padStart(2,"0") + "-" + String(d.getUTCDate()).padStart(2,"0");
   const dentro = (m, de, ate) => de <= ate ? (m >= de && m <= ate) : (m >= de || m <= ate);
-  /* épocas (a partir de dezembro de 2026): alta = agosto; média = julho e setembro; baixa = 1 de outubro a 30 de junho */
-  function epoca(d){ const m = md(d); if (dentro(m,"08-01","08-31")) return 2; if (dentro(m,"07-01","07-31") || dentro(m,"09-01","09-30")) return 1; return 0; }
+  /* épocas (a partir de dezembro de 2026): alta = agosto; média = julho e 1 a 15 de setembro; baixa = 16 de setembro a 30 de junho */
+  function epoca(d){ const m = md(d); if (dentro(m,"08-01","08-31")) return 2; if (dentro(m,"07-01","07-31") || dentro(m,"09-01","09-15")) return 1; return 0; }
   const NOME_EPOCA = ["época baixa", "época média", "época alta"];
   const acsiValido = d => P.acsiPeriodos.some(([a,b]) => dentro(md(d), a, b));
 
@@ -68,8 +68,10 @@
       if (carrosPagos) L.push([parcela ? "Carros extra" : "Carros", carrosPagos * P.carro[e], true, false]);
       if (o.luz) L.push(["Eletricidade", P.eletricidade[e], false, true]); // os descontos nunca incidem na eletricidade
     }
-    if (o.motas) L.push(["Motas", o.motas * P.mota[e], true, false]);
-    if (o.atrelados) L.push(["Atrelados", o.atrelados * P.atrelado[e], true, false]);
+    /* nas parcelas, motas e atrelados que caibam na parcela estão incluídos */
+    const naParcela = aloj.tipo === "parcela";
+    if (o.motas && !naParcela) L.push(["Motas", o.motas * P.mota[e], true, false]);
+    if (o.atrelados && !naParcela) L.push(["Atrelados", o.atrelados * P.atrelado[e], true, false]);
     if (o.caes) L.push(["Cães", o.caes * P.cao[e], true, false]);
     const pessoasTaxa = o.adultos + o.criancas;
     if (pessoasTaxa) L.push(["Taxa de gestão de resíduos", pessoasTaxa * P.taxaResiduos, false, false]);
@@ -108,6 +110,9 @@
     const saida = new Date(Date.UTC(y, m-1, d + n));
     $("#c-saida").textContent = "Saída: " + saida.toLocaleDateString("pt-PT", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
     const aloj = sel.value;
+    /* o cartão ACSI só vale nas parcelas pequenas, médias e grandes (não na XL) */
+    const semAcsi = aloj === "parcela-xl";
+    $("#c-acsi").disabled = semAcsi; if (semAcsi) $("#c-acsi").checked = false;
     const o = {chegada, n, aloj, luz: $("#c-luz").checked, acsi: $("#c-acsi").checked, ...est,
                familia: !$("#c-acsi").checked && (est.criancas + est.pequenos) >= 3};
     /* os descontos não se juntam: conta-se o que fica mais barato ao cliente */

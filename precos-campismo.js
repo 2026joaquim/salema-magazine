@@ -3,7 +3,7 @@
    Fonte: Reservas (Sanda), 15 de dezembro de 2026 — preçário 2027
    (parcelas e campismo livre). Preços por noite, em euros.
    Para mudar um preço, muda só o número.
-   Épocas: baixa 01/10–30/06 · média 01/07–31/07 e 01/09–30/09 · alta 01/08–31/08
+   Épocas: baixa 16/09–30/06 · média 01/07–31/07 e 01/09–15/09 · alta 01/08–31/08
    ===================================================================== */
 window.PRECOS_CAMPISMO = {
   atualizado: "15 de dezembro de 2026",
