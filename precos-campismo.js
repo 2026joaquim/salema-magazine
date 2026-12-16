@@ -3,7 +3,7 @@
    Fonte: Reservas (Sanda), 15 de dezembro de 2026 — preçário 2027
    (parcelas e campismo livre). Preços por noite, em euros.
    Para mudar um preço, muda só o número.
-   Épocas: baixa 16/09–30/06 · média 01/07–31/07 e 01/09–15/09 · alta 01/08–31/08
+   Épocas: baixa 01/10–30/06 · média/alta 01/07–31/07 e 01/09–30/09 · alta 01/08–31/08
    ===================================================================== */
 window.PRECOS_CAMPISMO = {
   atualizado: "15 de dezembro de 2026",
@@ -20,15 +20,14 @@ window.PRECOS_CAMPISMO = {
   // períodos do cartão ACSI (mês-dia, inclusive)
   acsiPeriodos: [["01-01","06-15"],["09-15","12-31"]],
   // tipo "parcela": parcelas reservadas online (o 1.º carro está incluído)
-  // tipo "livre": campismo livre, sem reserva (preço da tenda ou do veículo)
+  // tipo "livre": campismo livre, só para tendas, sem reserva (quem chega ao balcão, normalmente fora de horas)
   alojamentos: [
     {id:"parcela-p",  tipo:"parcela", nome:"Parcela pequena (15–29 m²)",   precos:[10.00, 12.50, 14.00]},
     {id:"parcela-m",  tipo:"parcela", nome:"Parcela média (30–49 m²)",     precos:[12.50, 15.00, 22.00]},
     {id:"parcela-g",  tipo:"parcela", nome:"Parcela grande (50–59 m²)",    precos:[16.00, 20.00, 24.00]},
     {id:"parcela-xl", tipo:"parcela", nome:"Parcela XL (60–80 m²)",   precos:[18.00, 25.00, 30.00]},
-    {id:"livre-p",    tipo:"livre",   nome:"Autocaravana, caravana ou van até 5 m, ou tenda até 5 m²",              precos:[7.40, 8.60, 10.00]},
-    {id:"livre-m",    tipo:"livre",   nome:"Autocaravana, caravana ou autocarro de 5 a 7 m, ou tenda com mais de 5 m²", precos:[8.70, 10.70, 12.80]},
-    {id:"livre-g",    tipo:"livre",   nome:"Autocaravana ou caravana com mais de 7 m, camião, autocarro ou tiny house", precos:[10.10, 12.80, 15.60]},
+    {id:"livre-p",    tipo:"livre",   nome:"Tenda até 5 m²",              precos:[7.40, 8.60, 10.00]},
+    {id:"livre-m",    tipo:"livre",   nome:"Tenda com mais de 5 m²",      precos:[8.70, 10.70, 12.80]},
     {id:"tejadilho",  tipo:"livre",   nome:"Tenda de tejadilho (no carro)",                                         precos:[7.10, 8.40, 9.70]},
     {id:"nenhum",     tipo:"livre",   nome:"Sem alojamento (só pessoas ou visita)",                                 precos:[0, 0, 0]}
   ],

@@ -41,9 +41,9 @@
   /* ---- regras ---- */
   const md = d => String(d.getUTCMonth()+1).padStart(2,"0") + "-" + String(d.getUTCDate()).padStart(2,"0");
   const dentro = (m, de, ate) => de <= ate ? (m >= de && m <= ate) : (m >= de || m <= ate);
-  /* épocas (a partir de dezembro de 2026): alta = agosto; média = julho e 1 a 15 de setembro; baixa = 16 de setembro a 30 de junho */
-  function epoca(d){ const m = md(d); if (dentro(m,"08-01","08-31")) return 2; if (dentro(m,"07-01","07-31") || dentro(m,"09-01","09-15")) return 1; return 0; }
-  const NOME_EPOCA = ["época baixa", "época média", "época alta"];
+  /* épocas de 2027: baixa = 1 de outubro a 30 de junho; média/alta = julho e setembro; alta = agosto */
+  function epoca(d){ const m = md(d); if (dentro(m,"08-01","08-31")) return 2; if (dentro(m,"07-01","07-31") || dentro(m,"09-01","09-30")) return 1; return 0; }
+  const NOME_EPOCA = ["época baixa", "época média/alta", "época alta"];
   const acsiValido = d => P.acsiPeriodos.some(([a,b]) => dentro(md(d), a, b));
 
   function noitesDe(chegada, n){ const out = []; for (let i = 0; i < n; i++) out.push(new Date(Date.UTC(chegada.getUTCFullYear(), chegada.getUTCMonth(), chegada.getUTCDate() + i))); return out; }
@@ -110,6 +110,8 @@
     const saida = new Date(Date.UTC(y, m-1, d + n));
     $("#c-saida").textContent = "Saída: " + saida.toLocaleDateString("pt-PT", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
     const aloj = sel.value;
+    const eLivre = ((P.alojamentos.find(a => a.id === aloj) || {}).tipo === "livre");
+    $("#c-aviso-livre").hidden = !eLivre;
     /* o cartão ACSI só vale nas parcelas pequenas, médias e grandes (não na XL) */
     const semAcsi = aloj === "parcela-xl";
     $("#c-acsi").disabled = semAcsi; if (semAcsi) $("#c-acsi").checked = false;
