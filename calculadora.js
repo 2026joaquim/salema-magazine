@@ -112,6 +112,14 @@
     const aloj = sel.value;
     const eLivre = ((P.alojamentos.find(a => a.id === aloj) || {}).tipo === "livre");
     $("#c-aviso-livre").hidden = !eLivre;
+    /* lotação das parcelas: só um aviso, nunca impede o cálculo (o mínimo cobrado é 1 pessoa) */
+    const al = P.alojamentos.find(a => a.id === aloj), lot = al && al.lotacao, av = $("#c-aviso-lotacao");
+    if (lot) {
+      const pessoas = est.adultos + est.criancas + est.pequenos, passa = pessoas > lot.n;
+      av.textContent = (lot.max ? "Lotação máxima desta parcela: " + lot.n + " pessoas" + (lot.aConfirmar ? " (a confirmar)" : "") + "." : "Recomendamos até " + lot.n + " pessoas nesta parcela.") +
+        (passa ? (lot.max ? " Indicou " + pessoas + ": é mais do que a lotação, escolha uma parcela maior." : " Indicou " + pessoas + ": é só uma recomendação, o cálculo continua.") : "");
+      av.hidden = false;
+    } else av.hidden = true;
     /* o cartão ACSI só vale nas parcelas pequenas, médias e grandes (não na XL) */
     const semAcsi = aloj === "parcela-xl";
     $("#c-acsi").disabled = semAcsi; if (semAcsi) $("#c-acsi").checked = false;

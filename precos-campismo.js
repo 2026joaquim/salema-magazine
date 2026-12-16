@@ -22,10 +22,10 @@ window.PRECOS_CAMPISMO = {
   // tipo "parcela": parcelas reservadas online (o 1.º carro está incluído)
   // tipo "livre": campismo livre, só para tendas, sem reserva (quem chega ao balcão, normalmente fora de horas)
   alojamentos: [
-    {id:"parcela-p",  tipo:"parcela", nome:"Parcela pequena (15–29 m²)",   precos:[10.00, 12.50, 14.00]},
-    {id:"parcela-m",  tipo:"parcela", nome:"Parcela média (30–49 m²)",     precos:[12.50, 15.00, 22.00]},
-    {id:"parcela-g",  tipo:"parcela", nome:"Parcela grande (50–59 m²)",    precos:[16.00, 20.00, 24.00]},
-    {id:"parcela-xl", tipo:"parcela", nome:"Parcela XL (60–80 m²)",   precos:[18.00, 25.00, 30.00]},
+    {id:"parcela-p",  tipo:"parcela", nome:"Parcela pequena (15–29 m²)",   precos:[10.00, 12.50, 14.00], lotacao:{n:4, max:false}},
+    {id:"parcela-m",  tipo:"parcela", nome:"Parcela média (30–49 m²)",     precos:[12.50, 15.00, 22.00], lotacao:{n:6, max:false}},
+    {id:"parcela-g",  tipo:"parcela", nome:"Parcela grande (50–59 m²)",    precos:[16.00, 20.00, 24.00], lotacao:{n:8, max:true}},
+    {id:"parcela-xl", tipo:"parcela", nome:"Parcela XL (60–80 m²)",   precos:[18.00, 25.00, 30.00], lotacao:{n:10, max:true,aConfirmar:true}},
     {id:"livre-p",    tipo:"livre",   nome:"Tenda até 5 m²",              precos:[7.40, 8.60, 10.00]},
     {id:"livre-m",    tipo:"livre",   nome:"Tenda com mais de 5 m²",      precos:[8.70, 10.70, 12.80]},
     {id:"tejadilho",  tipo:"livre",   nome:"Tenda de tejadilho (no carro)",                                         precos:[7.10, 8.40, 9.70]},
