@@ -112,6 +112,7 @@
     const aloj = sel.value;
     const eLivre = ((P.alojamentos.find(a => a.id === aloj) || {}).tipo === "livre");
     $("#c-aviso-livre").hidden = !eLivre;
+    $("#c-como-parcela").hidden = eLivre;
     /* lotação das parcelas: só um aviso, nunca impede o cálculo (o mínimo cobrado é 1 pessoa) */
     const al = P.alojamentos.find(a => a.id === aloj), lot = al && al.lotacao, av = $("#c-aviso-lotacao");
     if (lot) {
