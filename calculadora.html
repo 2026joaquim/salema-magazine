@@ -43,6 +43,21 @@
   .acoes{display:flex;gap:8px;flex-wrap:wrap}
   .acoes .btn{text-decoration:none}
   .aviso-calc{background:var(--surface-2);border-radius:var(--r);padding:10px 12px;font-size:.88rem}
+
+  .como{display:flex;flex-direction:column;gap:10px}
+  .como svg{width:100%;height:auto;border-radius:var(--r);background:#DCEBF3;display:block}
+  .como .el{opacity:0;transition:opacity .5s,transform .6s}
+  .como .pitch{fill:rgba(255,255,255,.35);stroke:#fff;stroke-width:3;stroke-dasharray:6 5}
+  .como[data-cena="1"] .c1,.como[data-cena="2"] .c1,.como[data-cena="2"] .c2,.como[data-cena="3"] .c1,.como[data-cena="3"] .c2,.como[data-cena="3"] .c3,.como[data-cena="4"] .c1,.como[data-cena="4"] .c2,.como[data-cena="4"] .c3,.como[data-cena="4"] .c4{opacity:1}
+  .como .c2{transform:translateY(8px)} .como[data-cena="2"] .c2,.como[data-cena="3"] .c2,.como[data-cena="4"] .c2{transform:none}
+  .como .c3{transform:translateY(8px)} .como[data-cena="3"] .c3,.como[data-cena="4"] .c3{transform:none}
+  .como .sol{animation:girar 12s linear infinite;transform-origin:278px 38px}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .como-leg p{margin:0;font-size:.95rem;line-height:1.35;min-height:4.2em}
+  .como-dots{display:flex;gap:8px;justify-content:center}
+  .como-dots button{width:12px;height:12px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+  .como-dots button[aria-current="true"]{background:var(--accent)}
+  @media (prefers-reduced-motion:reduce){.como .el{transition:none}.como .sol{animation:none}}
 </style>
 </head>
 <body>
@@ -75,9 +90,41 @@
     <div class="stepper" data-campo="pequenos" data-min="0"><span class="lbl">Crianças até aos 5 anos<small>grátis</small></span><button type="button" aria-label="Menos crianças até aos 5 anos">−</button><output>0</output><button type="button" aria-label="Mais crianças até aos 5 anos">+</button></div>
   </section>
 
+  <section class="card como" id="c-como-parcela" data-cena="1" aria-labelledby="t-como">
+    <h2 id="t-como" class="eyebrow">Como funciona a parcela</h2>
+    <svg viewBox="0 0 320 194" role="img" aria-label="Animação: aluga uma parcela, põe lá o que couber, paga à parte as pessoas e a eletricidade, e na chegada conferimos a reserva">
+      <rect y="120" width="320" height="74" fill="#8FB57A"/>
+      <g class="sol"><circle cx="278" cy="38" r="14" fill="#F2B63D"/><g stroke="#F2B63D" stroke-width="3" stroke-linecap="round"><path d="M278 14v6M278 56v6M254 38h6M296 38h6M261 21l4 4M291 51l4 4M295 21l-4 4M265 51l-4 4"/></g></g>
+      <rect class="pitch" x="40" y="86" width="240" height="78" rx="4"/>
+      <g class="el c1"><rect x="80" y="62" width="160" height="22" rx="11" fill="#274F37"/><text x="160" y="77" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Parcela · € por noite</text></g>
+      <g class="el c2">
+        <!-- caravana -->
+        <rect x="56" y="112" width="84" height="38" rx="8" fill="#F5EFE1" stroke="#6B4C33" stroke-width="2"/><rect x="66" y="120" width="20" height="14" rx="2" fill="#9CC6DB"/><rect x="94" y="120" width="20" height="14" rx="2" fill="#9CC6DB"/><circle cx="82" cy="152" r="7" fill="#3a3a3a"/><circle cx="112" cy="152" r="7" fill="#3a3a3a"/>
+        <!-- toldo -->
+        <path d="M140 112h40l-6 10h-28z" fill="#C85A3A"/><path d="M146 122v28M174 122v28" stroke="#6B4C33" stroke-width="2"/>
+        <!-- tenda -->
+        <path d="M200 152l30-42 30 42z" fill="#E8A33D" stroke="#6B4C33" stroke-width="2"/><path d="M230 110v42" stroke="#6B4C33" stroke-width="2"/>
+        <circle cx="262" cy="106" r="11" fill="#2f7a3f"/><path d="M257 106l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g class="el c3">
+        <g fill="#6B4C33"><circle cx="186" cy="140" r="5"/><rect x="182" y="146" width="8" height="12" rx="3"/><circle cx="199" cy="144" r="4"/><rect x="196" y="149" width="6" height="9" rx="2"/></g>
+        <path d="M140 138 C 150 132, 150 170, 126 164" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+        <rect x="116" y="158" width="10" height="12" rx="2" fill="#F2B63D" stroke="#3a3a3a" stroke-width="1.5"/>
+        <text x="160" y="186" font-size="12" font-weight="700" fill="#274F37" text-anchor="middle">+ pessoas + eletricidade</text>
+      </g>
+      <g class="el c4"><circle cx="50" cy="44" r="22" fill="#fff" stroke="#274F37" stroke-width="3"/><path d="M39 44l8 9 15-17" fill="none" stroke="#2f7a3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <div class="como-leg" aria-live="polite">
+      <p data-leg="1">Aluga uma parcela. O preço da parcela é por noite.</p>
+      <p data-leg="2" hidden>Se houver espaço, pode pôr lá a caravana, a autocaravana ou a tenda, e montar cozinha, toldo ou avançado. Se couber na parcela, está incluído no preço dela.</p>
+      <p data-leg="3" hidden>À parte paga as pessoas e as crianças e, se precisar, a eletricidade.</p>
+      <p data-leg="4" hidden>Faz a reserva com estes dados. Quando chegar ao parque, conferimos o que reservou. Depois é só vir passar férias connosco.</p>
+    </div>
+    <div class="como-dots"><button type="button" aria-label="Passo 1" aria-current="true"></button><button type="button" aria-label="Passo 2"></button><button type="button" aria-label="Passo 3"></button><button type="button" aria-label="Passo 4"></button></div>
+  </section>
+
   <section class="card" aria-labelledby="t-aloj">
     <h2 id="t-aloj" class="eyebrow">Onde dorme</h2>
-    <p class="aviso-calc" id="c-como-parcela"><strong>Como funciona a parcela:</strong> aluga a parcela e, se houver espaço, pode pôr lá a caravana, a autocaravana ou a tenda, e montar cozinha, toldo ou avançado. Tudo o que couber dentro da parcela está incluído no preço dela. À parte paga as pessoas e as crianças e, se precisar, a eletricidade. Faz a reserva com estes dados e, quando chegar ao parque, conferimos o que reservou. Depois é só vir passar férias connosco.</p>
     <div class="field"><label for="c-aloj">Parcela ou campismo livre</label><select id="c-aloj"></select></div>
     <p class="aviso-calc" id="c-aviso-lotacao" hidden></p>
     <p class="aviso-calc" id="c-aviso-livre" hidden><strong>Campismo livre:</strong> os lugares são limitados e destinam-se exclusivamente a quem chega com tenda, sem reserva, normalmente fora de horas, e se apresenta ao balcão. Não há campismo livre para caravanas, autocaravanas ou outras modalidades. Quem viaja nessas modalidades reserva uma parcela.</p>
@@ -125,7 +172,7 @@
 
 <script src="config.js?v=99"></script>
 <script src="precos-campismo.js?v=105"></script>
-<script src="calculadora.js?v=106"></script>
+<script src="calculadora.js?v=108"></script>
 <script src="i18n.js?v=112"></script>
 </body>
 </html>

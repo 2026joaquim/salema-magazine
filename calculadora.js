@@ -175,6 +175,17 @@
   /* dentro de outro site: diz a altura à página que a mostra */
   function altura(){ if (embed && parent !== window) { try { parent.postMessage({salemaCalc: document.documentElement.scrollHeight}, "*"); } catch (e) {} } }
   window.addEventListener("resize", altura);
+  /* animação "como funciona a parcela": 4 passos, muda sozinha, e os pontos escolhem o passo */
+  (function(){
+    const box = $("#c-como-parcela"); if (!box) return;
+    const pontos = [...box.querySelectorAll(".como-dots button")], legs = [...box.querySelectorAll("[data-leg]")];
+    let cena = 1, tempo;
+    const ir = n => { cena = n; box.dataset.cena = n; legs.forEach(p => p.hidden = +p.dataset.leg !== n); pontos.forEach((b, i) => b.setAttribute("aria-current", i + 1 === n)); altura(); };
+    const parar = () => clearInterval(tempo);
+    const ligar = () => { parar(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) tempo = setInterval(() => ir(cena % 4 + 1), 5000); };
+    pontos.forEach((b, i) => b.addEventListener("click", () => { ir(i + 1); ligar(); }));
+    ligar();
+  })();
   calcular();
   setTimeout(altura, 600);
 })();
