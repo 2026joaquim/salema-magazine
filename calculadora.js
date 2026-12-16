@@ -113,6 +113,9 @@
     const eLivre = ((P.alojamentos.find(a => a.id === aloj) || {}).tipo === "livre");
     $("#c-aviso-livre").hidden = !eLivre;
     $("#c-como-parcela").hidden = eLivre;
+    /* campismo livre é só para quem chega a pé ou de bicicleta: sem carros, motas nem atrelados (a bicicleta é grátis) */
+    document.querySelectorAll(".stepper[data-veic]").forEach(st => { st.hidden = eLivre; if (eLivre) { est[st.dataset.campo] = 0; st.querySelector("output").value = 0; } });
+    $("#c-nota-veic").hidden = eLivre;
     /* lotação das parcelas: só um aviso, nunca impede o cálculo (o mínimo cobrado é 1 pessoa) */
     const al = P.alojamentos.find(a => a.id === aloj), lot = al && al.lotacao, av = $("#c-aviso-lotacao");
     if (lot) {
