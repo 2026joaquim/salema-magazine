@@ -18,7 +18,12 @@
 
   /* ---- campos ---- */
   const sel = $("#c-aloj");
-  P.alojamentos.forEach(a => sel.append(new Option(a.nome, a.id)));
+  /* duas listas: parcelas (com reserva) e campismo livre (sem reserva) */
+  [["parcela","Parcelas (reserva online)"],["livre","Campismo livre (sem reserva)"]].forEach(([tipo, rotulo]) => {
+    const g = document.createElement("optgroup"); g.label = rotulo;
+    P.alojamentos.filter(a => (a.tipo || "livre") === tipo).forEach(a => g.append(new Option(a.nome, a.id)));
+    if (g.children.length) sel.append(g);
+  });
   const hoje = new Date(); const iso = d => d.toISOString().slice(0,10);
   const amanha = new Date(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 1));
   $("#c-chegada").value = iso(amanha); $("#c-chegada").min = iso(new Date(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())));
@@ -57,7 +62,10 @@
       if (aloj.precos[e]) L.push([aloj.nome, aloj.precos[e], true, false]);
       if (o.adultos) L.push(["Adultos", o.adultos * P.adulto[e], true, false]);
       if (o.criancas) L.push(["Crianças dos 6 aos 11 anos", o.criancas * P.crianca7a14[e], true, false]);
-      if (o.carros) L.push(["Carros", o.carros * P.carro[e], true, false]);
+      /* nas parcelas, o 1.º carro está incluído no preço da parcela */
+      const parcela = aloj.tipo === "parcela";
+      const carrosPagos = parcela ? Math.max(0, o.carros - 1) : o.carros;
+      if (carrosPagos) L.push([parcela ? "Carros extra" : "Carros", carrosPagos * P.carro[e], true, false]);
       if (o.luz) L.push(["Eletricidade", P.eletricidade[e], false, true]); // os descontos nunca incidem na eletricidade
     }
     if (o.motas) L.push(["Motas", o.motas * P.mota[e], true, false]);
@@ -125,7 +133,7 @@
     const nd = $("#r-nota-desc"); const notas = [];
     if (variosDescontos) notas.push("Os descontos não se juntam: contámos só o que lhe fica mais barato.");
     if (o.acsi && r.noitesAcsi < n) notas.push("O cartão ACSI só vale de 1 de janeiro a 15 de junho e de 15 de setembro a 31 de dezembro. As outras noites foram contadas ao preço normal.");
-    if (o.acsi) notas.push("Com o cartão ACSI, os 21 € por noite incluem 2 adultos, a eletricidade e a autocaravana, ou a caravana com o carro.");
+    if (o.acsi) notas.push("Com o cartão ACSI, os " + eur(P.acsi).replace(",00 €", " €") + " por noite incluem 2 adultos, a eletricidade e a autocaravana, ou a caravana com o carro.");
     nd.textContent = notas.join(" "); nd.hidden = !notas.length;
     $("#r-atual").textContent = P.atualizado;
 
@@ -136,7 +144,7 @@
     const msg = "Olá! Gostaria de reservar campismo no Salema Eco Camp.\n" +
       "Chegada: " + fmt(chegada) + " · Saída: " + fmt(saida) + " (" + n + " noites)\n" +
       "Pessoas: " + quem + "\n" +
-      "Parcela: " + sel.options[sel.selectedIndex].text + "\n" +
+      ((P.alojamentos.find(a => a.id === aloj) || {}).tipo === "parcela" ? "Parcela: " : "Campismo livre: ") + sel.options[sel.selectedIndex].text + "\n" +
       (extras ? "Extras: " + extras + "\n" : "") +
       "Valor indicado na calculadora: " + eur(r.total);
     if (C.WHATSAPP_RECECAO) $("#r-wa").href = "https://wa.me/" + C.WHATSAPP_RECECAO.replace(/\D/g,"") + "?text=" + encodeURIComponent(msg);
