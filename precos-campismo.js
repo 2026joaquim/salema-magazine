@@ -22,10 +22,10 @@ window.PRECOS_CAMPISMO = {
   // tipo "parcela": parcelas reservadas online (o 1.º carro está incluído)
   // tipo "livre": campismo livre, sem reserva (preço da tenda ou do veículo)
   alojamentos: [
-    {id:"parcela-p",  tipo:"parcela", nome:"Parcela pequena (15–20 m²)",   precos:[10.00, 12.50, 14.00]},
-    {id:"parcela-m",  tipo:"parcela", nome:"Parcela média (30–40 m²)",     precos:[12.50, 15.00, 22.00]},
-    {id:"parcela-g",  tipo:"parcela", nome:"Parcela grande (50–65 m²)",    precos:[16.00, 20.00, 24.00]},
-    {id:"parcela-xl", tipo:"parcela", nome:"Parcela XL (mais de 65 m²)",   precos:[18.00, 25.00, 30.00]},
+    {id:"parcela-p",  tipo:"parcela", nome:"Parcela pequena (15–29 m²)",   precos:[10.00, 12.50, 14.00]},
+    {id:"parcela-m",  tipo:"parcela", nome:"Parcela média (30–49 m²)",     precos:[12.50, 15.00, 22.00]},
+    {id:"parcela-g",  tipo:"parcela", nome:"Parcela grande (50–59 m²)",    precos:[16.00, 20.00, 24.00]},
+    {id:"parcela-xl", tipo:"parcela", nome:"Parcela XL (60–80 m²)",   precos:[18.00, 25.00, 30.00]},
     {id:"livre-p",    tipo:"livre",   nome:"Autocaravana, caravana ou van até 5 m, ou tenda até 5 m²",              precos:[7.40, 8.60, 10.00]},
     {id:"livre-m",    tipo:"livre",   nome:"Autocaravana, caravana ou autocarro de 5 a 7 m, ou tenda com mais de 5 m²", precos:[8.70, 10.70, 12.80]},
     {id:"livre-g",    tipo:"livre",   nome:"Autocaravana ou caravana com mais de 7 m, camião, autocarro ou tiny house", precos:[10.10, 12.80, 15.60]},
