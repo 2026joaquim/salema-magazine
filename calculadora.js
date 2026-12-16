@@ -65,7 +65,7 @@
       /* nas parcelas, o 1.º carro está incluído no preço da parcela */
       const parcela = aloj.tipo === "parcela";
       const carrosPagos = parcela ? Math.max(0, o.carros - 1) : o.carros;
-      if (carrosPagos) L.push([parcela ? "Carros extra" : "Carros", carrosPagos * P.carro[e], true, false]);
+      if (carrosPagos) L.push([parcela ? "Carros extra (no parque de estacionamento)" : "Carros", carrosPagos * P.carro[e], true, false]);
       if (o.luz) L.push(["Eletricidade", P.eletricidade[e], false, true]); // os descontos nunca incidem na eletricidade
     }
     /* nas parcelas, motas e atrelados que caibam na parcela estão incluídos */
