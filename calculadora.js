@@ -10,7 +10,7 @@
   const embed = q.has("embed");
   if (embed) document.body.classList.add("embed");
   const pl = (q.get("lang") || "").toLowerCase();
-  if (["pt","en","de","es"].includes(pl)) { try { localStorage.setItem("lang", pl); } catch (e) {} }
+  if (["pt","en","de","es","nl"].includes(pl)) { try { localStorage.setItem("lang", pl); } catch (e) {} }
 
   const $ = s => document.querySelector(s);
   const eur = v => v.toLocaleString("pt-PT", {minimumFractionDigits:2, maximumFractionDigits:2}) + " €";
