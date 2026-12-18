@@ -249,7 +249,8 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <h2>Regulamento interno</h2>
     <p>As regras do parque, como estão no regulamento do Salema Eco Camp. Ao entrar no Magazine, o hóspede confirma que as conhece.</p>
     <div class="note">Protótipo: o texto completo do regulamento entra aqui assim que for colado. Até lá, consulte-o no site.</div>
-    <a href="https://salemaecocamp.com" target="_blank" rel="noopener">Abrir o regulamento no site</a>
+    <a id="link-regulamento" href="https://www.salemaecocamp.com/wp-content/uploads/2026/10/Regulamento-Interno_2026.pdf" target="_blank" rel="noopener">Abrir o regulamento no site</a>
+    <script>(function(){var a=document.getElementById("link-regulamento");function set(){var l=(document.documentElement.lang||"pt").toLowerCase();a.href=l.indexOf("pt")===0?"https://www.salemaecocamp.com/wp-content/uploads/2026/10/Regulamento-Interno_2026.pdf":"https://www.salemaecocamp.com/wp-content/uploads/2026/11/Internal_Regulation_2026_EN_Rev_5.pdf";}set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
   </div>
   <div class="card">
     <h2>Reservar alojamento</h2>
