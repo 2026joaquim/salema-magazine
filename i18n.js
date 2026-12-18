@@ -11,7 +11,7 @@
   const LANGS=[["pt","PT","Português"],["en","EN","English"],["de","DE","Deutsch"],["es","ES","Español"],["nl","NL","Nederlands"]];
   const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
   const guess=()=>{ const l=(navigator.languages||[navigator.language||"pt"]).map(x=>String(x).slice(0,2).toLowerCase());
-    for(const x of l){ if(x==="pt") return "pt"; if(x==="de") return "de"; if(x==="es") return "es"; if(x==="nl") return "nl"; if(x==="en") return "en"; } return l.length?"en":"pt"; };
+    for(const x of l){ if(x==="pt") return "pt"; if(x==="de") return "de"; if(x==="es") return "es"; if(x==="en") return "en"; } return l.length?"en":"pt"; };
   let lang=store.get("lang")||guess(); if(!LANGS.some(l=>l[0]===lang)) lang="pt";
   window.I18N_LANG=lang;
 
@@ -90,10 +90,12 @@
     agendar();
   });
 
+  /* NL: botão escondido enquanto as traduções em holandês se completam; pôr false para mostrar */
+  const NL_EM_PREPARACAO=true;
   function seletor(){
     const top=document.querySelector("header.top .wrap"); if(!top||document.getElementById("lang-sel")) return;
     const box=document.createElement("div"); box.id="lang-sel"; box.className="lang-sel"; box.setAttribute("translate","no"); box.setAttribute("role","group"); box.setAttribute("aria-label","Language");
-    LANGS.forEach(([c,lab,nome])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=lab; b.title=nome; b.setAttribute("aria-pressed",String(c===lang));
+    LANGS.forEach(([c,lab,nome])=>{ if(c==="nl"&&NL_EM_PREPARACAO&&lang!=="nl") return; const b=document.createElement("button"); b.type="button"; b.textContent=lab; b.title=nome; b.setAttribute("aria-pressed",String(c===lang));
       b.onclick=()=>mudar(c); box.append(b); });
     top.append(box);
   }
