@@ -9,7 +9,7 @@
   const embed = q.has("embed");
   if (embed) document.body.classList.add("embed");
   const pl = (q.get("lang") || "").toLowerCase();
-  if (["pt","en","de","es"].includes(pl)) { try { localStorage.setItem("lang", pl); } catch (e) {} }
+  if (["pt","en","de","es","nl"].includes(pl)) { try { localStorage.setItem("lang", pl); } catch (e) {} }
 
   const $ = s => document.querySelector(s);
   const kg = v => v >= 1000 ? (v/1000).toLocaleString("pt-PT",{maximumFractionDigits:2}) + " t" : Math.round(v).toLocaleString("pt-PT") + " kg";
