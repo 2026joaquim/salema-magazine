@@ -260,7 +260,7 @@ window.CATALOG=[
   {id:"store", retirados:["molly"] /* produtos da folha a não mostrar: basta uma palavra do nome */, nome:"Eco Store", cor:"--c-store", foto:"loja-fachada.jpg", email:"sales@salemaecostore.com", whatsapp:"+351 968 727 036", whatsappNome:"WhatsApp da Eco Store", curto:"Pão, produtos biológicos e peças únicas",
    intro:"Aberta das 8:00 às 13:00 e das 14:00 às 18:00. Produtos biológicos e locais. As peças únicas podem ser enviadas por correio para Portugal ou para o estrangeiro: diga-nos o que quer e enviamos o preço.",
    itens:[
-    {id:"pao", nome:"Encomendar pão e pastelaria", desc:"Para o dia seguinte · encomendas até às 17h30", thumb:"pao-nicolay.jpg", campos:["data","paes","notas"]},
+    {id:"pao", nome:"Encomendar pão e pastelaria", desc:"Para o dia seguinte · encomendas até às 16h30", thumb:"pao-nicolay.jpg", campos:["data","paes","notas"]},
     {id:"manta-espinha", nome:"Manta / Blanket, 140 × 180 cm", desc:"30 € · várias cores, com franjas", fotos:["produto-mantas-espinha.jpg"], substitui:["Manta"],
      detalhe:"Manta tecida em espinha, com franjas, em várias cores: rosa-claro, bordeaux, azul-petróleo, cinzento, castanho, verde, amarelo e cor-de-rosa. Mede 140 × 180 cm. Diga nas notas a cor que prefere, ou escolha na loja.",
      campos:["quantidade","envio","notas"], loja:true},
@@ -1289,7 +1289,7 @@ window.PADARIAS = [
     ["Baguete · trigo, 350 g", 1.65], ["Pão pequeno · trigo e centeio, 400 g", 1.80], ["Pão de cereais · multicereais, 400 g", 2.50], ["Pão médio · trigo e centeio, 785 g", 3.00],
     ["Croissant simples · contém leite e ovos", 1.40], ["Pastel de nata", 1.30], ["Pastel de amêndoa", 1.30]], "pao-budens.jpg"]
 ];
-window.PAO_NOTA = "A Eco Store aceita encomendas de pão e pastelaria para o dia seguinte, até às 17h30. Assim garante que os produtos que quer estão disponíveis.";
+window.PAO_NOTA = "A Eco Store aceita encomendas de pão e pastelaria para o dia seguinte, até às 16h30. Assim garante que os produtos que quer estão disponíveis.";
 
 window.GALERIAS = {
   restaurante: [["nazari-2.jpg","A esplanada ao anoitecer"],["nazari-9.jpg","A entrada do Nazari"],["nazari-10.jpg","A sala"],["nazari-4.jpg","Sob a buganvília"],["nazari-3.jpg","Pizza no forno a lenha"],["nazari-8.jpg","Poke bowls"],["nazari-7.jpg","Smoothies"],["nazari-5.jpg","A sala à noite"],["nazari-6.jpg","Recanto da esplanada"]],
