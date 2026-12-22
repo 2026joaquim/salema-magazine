@@ -209,16 +209,18 @@ window.EVENTOS=[
 /* Horários do shuttle grátis para a Praia da Salema (ex.: ["10:00","12:00"]).
    Vazio: o hóspede escreve a hora que prefere. */
 window.SHUTTLE_HORAS=["10:00","12:00","15:00","17:00"];
-/* Avisos fixos (além dos da folha do Google). "ate": último dia em que aparece.
+/* Avisos fixos (além dos da folha do Google). "icone" e "quando" (opcionais): o
+   desenho e a linha com o essencial (dias ou horas), visíveis sem abrir o aviso.
+   "ate": último dia em que aparece.
    "fim" (opcional): data e hora exatas em que deixa de aparecer, em hora de Portugal
    (no inverno escreve-se com Z no fim, ex.: "2026-11-11T19:00:00Z"; no verão, +01:00). */
 window.AVISOS=[
-  {data:"2026-12-21", ate:"2027-02-28", tipo:"laranja", setor:"Balneário 3 encerrado", texto:"De 21 de dezembro a 28 de fevereiro, o Balneário 3 está encerrado. Os restantes balneários continuam abertos, e as máquinas de lavar e secar roupa funcionam normalmente."},
-  {data:"2026-12-13", ate:"2027-01-04", tipo:"laranja", setor:"Horário da loja e da receção", texto:"De 13 de dezembro a 4 de janeiro, a loja e a receção encerram às 17h00."},
-  {data:"2026-12-13", ate:"2026-12-26", tipo:"laranja", setor:"Sem pão fresco no Natal", texto:"Nos dias 25 e 26 de dezembro não haverá pão fresco disponível."},
-   {data:"2026-12-22", ate:"2027-01-02", tipo:"laranja", setor:"Sem pão fresco no Ano Novo", texto:"Nos dias 1 e 2 de janeiro também não haverá pão fresco disponível."},
-  {data:"2026-12-04", ate:"2026-12-22", tipo:"info", setor:"Natal no Salema", texto:"Ofereça tempo: vouchers com preço fixo para uma estadia no Salema, para usar de novembro a março. Válidos 12 meses. Peça até 22/12, às 18h, para receber antes do Natal.", site:"https://www.salemaecocamp.com/ofereca-tempo/", siteTexto:"Ver vouchers"},
-  {data:"2026-11-27", tipo:"info", setor:"Questionário académico", texto:"Participou ativamente em atividades culturais ou de natureza que beneficiam este lugar? Queremos ouvir a sua opinião. O questionário é anónimo, não pede dados pessoais e todas as respostas são usadas apenas para investigação académica.", site:"https://forms.cloud.microsoft/pages/responsepage.aspx?id=MQkPE_aguUSuhbnxbImtghbXE6yFrzdApl_MVNLFzTJUNVJSOVZHTFAwRzRDNTI1VFZXTVhISUg5Ry4u&origin=lprLink&route=shorturl", siteTexto:"Responder ao questionário"},
+  {data:"2026-12-13", ate:"2027-01-04", tipo:"laranja", setor:"Horário da loja e da receção", icone:"🕔", quando:"Fecham às 17:00, até 4 de janeiro", texto:"De 13 de dezembro a 4 de janeiro, a loja e a receção encerram às 17h00."},
+  {data:"2026-12-13", ate:"2026-12-26", tipo:"laranja", setor:"Sem pão fresco no Natal", icone:"🥖", quando:"25 e 26 de dezembro", texto:"Nos dias 25 e 26 de dezembro não haverá pão fresco disponível."},
+  {data:"2026-12-22", ate:"2027-01-02", tipo:"laranja", setor:"Sem pão fresco no Ano Novo", icone:"🥖", quando:"1 e 2 de janeiro", texto:"Nos dias 1 e 2 de janeiro também não haverá pão fresco disponível."},
+  {data:"2026-12-21", ate:"2027-02-28", tipo:"laranja", setor:"Balneário 3 encerrado", icone:"🚿", quando:"Até 28/02 · os outros estão abertos", texto:"De 21 de dezembro a 28 de fevereiro, o Balneário 3 está encerrado. Os restantes balneários continuam abertos, e as máquinas de lavar e secar roupa funcionam normalmente."},
+  {data:"2026-12-04", ate:"2026-12-22", fim:"2026-12-22T18:00:00Z", tipo:"info", setor:"Natal no Salema", icone:"🎁", quando:"Vouchers · peça até 22/12, às 18:00", texto:"Ofereça tempo: vouchers com preço fixo para uma estadia no Salema, para usar de novembro a março. Válidos 12 meses. Peça até 22/12, às 18h, para receber antes do Natal.", site:"https://www.salemaecocamp.com/ofereca-tempo/", siteTexto:"Ver vouchers"},
+  {data:"2026-11-27", tipo:"info", setor:"Questionário académico", icone:"📝", quando:"Anónimo · dê a sua opinião", texto:"Participou ativamente em atividades culturais ou de natureza que beneficiam este lugar? Queremos ouvir a sua opinião. O questionário é anónimo, não pede dados pessoais e todas as respostas são usadas apenas para investigação académica.", site:"https://forms.cloud.microsoft/pages/responsepage.aspx?id=MQkPE_aguUSuhbnxbImtghbXE6yFrzdApl_MVNLFzTJUNVJSOVZHTFAwRzRDNTI1VFZXTVhISUg5Ry4u&origin=lprLink&route=shorturl", siteTexto:"Responder ao questionário"},
   {data:"2026-11-10", ate:"2026-11-12", tipo:"info", setor:"Algum fumo no ar", texto:"Nestes dias pode sentir algum fumo no parque. São queimadas controladas feitas pelos nossos vizinhos agricultores. Com as primeiras chuvas, é a altura das limpezas nos terrenos à volta. Não é uma situação habitual, está sob controlo e não representa qualquer perigo. Coisas da vida do campo! 🌾 Se tiver alguma dúvida, fale connosco na receção."},
   {data:"2026-11-08", ate:"2026-11-12", tipo:"info", setor:"Restaurante Nazari", texto:"O nosso Nazari tem uma nova ementa a partir de hoje: comida de conforto (comfort food) para os dias mais frescos. Tamboril com camarão, bochechas de porco, guisado de grão com damascos, novas pizzas e muito mais, com a pegada de carbono de cada prato. Veja em Reservar › Restaurante Nazari."}
 ].filter(x=>!x.fim||new Date()<new Date(x.fim));

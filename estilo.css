@@ -564,3 +564,18 @@ nav.tabs a{position:relative}
   #v-inicio>*:not([hidden])~*:not([hidden]){margin-top:14px}
   #v-inicio .shuttle-mini .van-mini{width:56px;height:auto}
 }
+
+/* ---------- avisos: desenho, título e o essencial à vista ---------- */
+.aviso.fechavel,.aviso.laranja.fechavel{border:0;background:var(--surface);border-left:5px solid var(--brand);box-shadow:0 2px 10px rgba(0,0,0,.07);overflow:hidden}
+.aviso.laranja.fechavel{border-left-color:var(--warn)}
+.aviso.fechavel summary{gap:12px;padding:10px 12px 10px 11px}
+.av-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;line-height:1;background:var(--accent-soft)}
+.aviso.laranja .av-ic{background:color-mix(in srgb,var(--warn) 16%,var(--surface))}
+.av-tit{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.aviso.fechavel summary .av-tit b{flex:none;font-size:1rem;line-height:1.25;color:var(--ink)}
+.av-tit small{font-size:.88rem;line-height:1.35;font-weight:700;color:var(--accent)}
+.aviso.laranja .av-tit small{color:color-mix(in srgb,var(--warn) 80%,#000)}
+.av-tit small.av-inicio{font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aviso.fechavel[open] .av-inicio{display:none}
+.aviso.fechavel summary .novo{margin:0!important;flex:none}
+.aviso.fechavel p{padding:2px 14px 14px 65px}

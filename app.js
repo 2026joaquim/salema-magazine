@@ -608,7 +608,11 @@ function renderAvisos(list){
     const cls="aviso"+(t==="alerta"?" alerta":"")+(t==="laranja"?" laranja":""), tag=el("span",{class:"tag "+(AVISO_LABEL[t]?t:"info"),text:AVISO_LABEL[t]||"Info"});
     /* alertas ficam sempre abertos; os outros avisos com título abrem ao tocar */
     if(t==="alerta"||!a.setor){ box.append(el("div",{class:cls}, tag, el("p",{}, novo, a.setor?el("b",{text:a.setor}):null, (a.texto||"")+(a.site?" ":""), link), el("time",{text:fmtDate(a.data)}))); return; }
-    const d=el("details",{class:cls+" fechavel"}, el("summary",{}, tag, el("b",{text:a.setor}), novo), el("p",{}, (a.texto||"")+(a.site?" ":""), link), el("time",{text:fmtDate(a.data)}));
+    /* fechado mostra o essencial: desenho, título e "quando" (ou o início do texto) */
+    const d=el("details",{class:cls+" fechavel"},
+      el("summary",{}, el("span",{class:"av-ic","aria-hidden":"true",text:a.icone||(t==="laranja"?"⚠️":"ℹ️")}),
+        el("span",{class:"av-tit"}, el("b",{text:a.setor}), el("small",{class:a.quando?"":"av-inicio",text:a.quando||a.texto||""})), novo),
+      el("p",{}, (a.texto||"")+(a.site?" ":""), link));
     if(innerWidth>=900) d.open=true;
     box.append(d);
   });
