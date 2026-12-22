@@ -519,3 +519,11 @@ nav.tabs a{position:relative}
 .calc-botoes{display:flex;gap:8px;flex-wrap:wrap}
 .calc-botoes .btn{flex:1;min-width:140px;white-space:normal;line-height:1.15;min-height:44px}
 #calc-estadia,#calc-pegada{scroll-margin-top:76px}
+
+/* contactos: o email comprido passa para a linha de baixo em vez de sair do ecrã */
+.contacts li{flex-wrap:wrap;gap:2px 12px}.contacts b{margin-left:auto;max-width:100%;overflow-wrap:anywhere}
+/* cartazes ao alto: mostrar o título inteiro */
+.ev-capa.cartaz{aspect-ratio:1080/620}
+.card[hidden]{display:none}
+/* botões com texto comprido noutras línguas: passam para duas linhas */
+.meteo .btn{white-space:normal;height:auto;max-width:100%}

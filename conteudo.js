@@ -8,14 +8,15 @@ window.MASSAGENS=[["Facial Lift 30 min","35 €"],["Pescoço e ombros 30 min","3
 /* Horário de yoga: [dia, hora, aula, preço] */
 window.YOGA=[
   ["Segunda","17:30–18:30","Yoga Nidra com Paul","15 €"],
-  ["Quarta","8:00–9:15","Yoga Sādhanā com Mukta","15 €"],
   ["Quarta","9:30–10:45","Power Yoga com Sara Soldado","15 €"],
   ["Quarta","17:30–18:30","Yoga Nidra com Paul","15 €"],
-  ["Sexta","11:00–12:15","Yoga Sādhanā com Mukta","15 €"],
   ["Sexta","17:30–18:30","Yoga Nidra com Paul","15 €"],
   ["Sábado","17:30–18:30","Yoga Nidra com Paul","15 €"]
 ];
 
+/* Aulas paradas: basta uma palavra do nome. Ficam escondidas no horário, no formulário e nas descrições,
+   mesmo que continuem na folha do Google. Apagar a palavra quando a aula voltar (Mukta: primavera de 2027). */
+window.AULAS_PARADAS=["Mukta","Yoga Sādhanā"];
 /* Descrições das massagens e das aulas (Alma Mater) */
 window.MASSAGEM_DESC=[
   ["Clássica relaxante com óleo","Massagem suave e fluida, com óleo morno, que acalma os músculos, reduz o stress e promove um relaxamento profundo."],
@@ -144,9 +145,9 @@ window.EVENTOS=[
    preco:"2 € por dia · 3 € o passe de 3 dias (inclui 1 € em produtos no stand da Associação de Produtores) · grátis para menores de 13 anos e maiores de 65",
    contacto:{texto:"Chá Alkarub: alkarub.pt", url:"https://alkarub.pt"}},
   /* ---- Dezembro 2026 ---- */
-  {datas:["2026-12-04","2026-12-11","2026-12-18","2026-12-25"], hora:"10:30–12:30", tipo:"Workshop",
-   titulo:"Workshop de pintura criativa em azulejo", cartaz:"evento-azulejo-dez.jpg",
-   descricao:"Técnica de pintura a frio. Aberto a todos, sem experiência: um momento de convívio em que cada um cria uma peça única num azulejo artesanal, seguindo a sua inspiração. Todos os materiais incluídos. Sextas, 4, 11, 18 e 25 de dezembro.",
+  {datas:["2026-12-04","2026-12-11","2026-12-18","2026-12-23"], hora:"10:30–12:30", tipo:"Workshop",
+   titulo:"Workshop de pintura criativa em azulejo", banner:"banner-azulejo.jpg",
+   descricao:"Técnica de pintura a frio. Aberto a todos, sem experiência: um momento de convívio em que cada um cria uma peça única num azulejo artesanal, seguindo a sua inspiração. Todos os materiais incluídos. Dias 4, 11, 18 e 23 de dezembro.",
    preco:"18 € por pessoa · crianças até 11 anos 8 €",
    contacto:{texto:"Reservar por WhatsApp (Massimo)", wa:"+39 345 246 0842"}},
   {data:"2026-12-05", hora:"12:30–14:30", tipo:"Família", local:"Restaurante Nazari",
@@ -240,14 +241,14 @@ window.CATALOG=[
     {id:"mesa", nome:"Reservar mesa", canal:"wa", desc:"Almoço e jantar, até às 21:00 · por WhatsApp", campos:["telefone","data","hora","pessoas","notas"]},
     {id:"encomenda", nome:"Encomendar refeição para levar", canal:"wa", desc:"Levante no restaurante · caixa 0,5 €. Para já não fazemos entregas no alojamento: em breve teremos entregas!", campos:["telefone","data","hora","pedido"]},
     {id:"pequeno-almoco", nome:"Pequeno-almoço", canal:"wa", fotos:["evento-pequeno-almoco.jpg"], desc:"Buffet 13 € por pessoa · todos os dias, 8:00–10:30 · 27 % de desconto se reservar até à véspera", campos:["telefone","data","hora","pessoas","notas"]},
-    {id:"eventos", nome:"Festas, grupos e eventos", canal:"email", desc:"Aniversários, jantares de grupo, team building, Natal e outros eventos · por email", campos:["telefone","tipo","data","pessoas","notas"], tipoLabel:"Que tipo de evento?", tipoOpts:["Aniversário","Jantar ou almoço de grupo","Team building","Almoço de Natal","Jantar de Natal","Almoço ou jantar temático","Workshop","Outro evento"]},
-    {id:"perdidos", nome:"Perdidos e achados", desc:"Esqueceu-se de alguma coisa? Vai para a receção", campos:["objeto","data"], destino:"rececao"}
+    {id:"eventos", oculto:true, nome:"Festas, grupos e eventos", canal:"email", desc:"Aniversários, jantares de grupo, team building, Natal e outros eventos · por email", campos:["telefone","tipo","data","pessoas","notas"], tipoLabel:"Que tipo de evento?", tipoOpts:["Aniversário","Jantar ou almoço de grupo","Team building","Almoço de Natal","Jantar de Natal","Almoço ou jantar temático","Workshop","Outro evento"]},
+    {id:"perdidos", oculto:true, nome:"Perdidos e achados", desc:"Esqueceu-se de alguma coisa? Vai para a receção", campos:["objeto","data"], destino:"rececao"}
    ]},
   {id:"alma", nome:"Alma Mater", cor:"--c-alma", email:"almamater@salemaecocamp.com", whatsapp:"+351 961 956 143", foto:"alma-mater.jpg", curto:"Massagens, terapias e yoga",
    intro:"A raiz espiritual do parque: massagens, terapias e aulas de yoga num espaço de madeira aberto para o vale.",
    itens:[
     {id:"massagem", nome:"Massagem ou terapia", desc:"Domingo a sexta · reserve com 24 h de antecedência no site", link:MASSAGENS_URL, linkTexto:"Reservar no site"},
-    {id:"yoga", nome:"Aula de yoga", desc:"Até às 18:00 da véspera · máx. 12 pessoas · tapetes fornecidos", campos:["tipo","data","pessoas","notas"], tipoLabel:"Que aula?", tipoOpts:YOGA.map(y=>y[0]+" "+y[1]+" · "+y[2]+" · "+y[3])}
+    {id:"yoga", nome:"Aula de yoga", desc:"Até às 17:30 da véspera · máx. 12 pessoas · tapetes fornecidos", campos:["tipo","data","pessoas","notas"], tipoLabel:"Que aula?", tipoOpts:YOGA.map(y=>y[0]+" "+y[1]+" · "+y[2]+" · "+y[3])}
    ]},
   {id:"ser", nome:"SER", cor:"--c-ser", foto:"ser-fachada.jpg", email:"atividades@salemaecocamp.com", whatsapp:"+351 961 956 143", curto:"Sustentabilidade, Ecologia e Regeneração",
    intro:"Sustentabilidade, Ecologia e Regeneração. A equipa SER, liderada pela Ângela, cuida das áreas verdes, do alcofre onde crescem as plantas do parque, da ribeira e da fauna e flora. Venha conhecer o vale e o trabalho de regeneração num passeio ou workshop.",
@@ -260,7 +261,7 @@ window.CATALOG=[
     {id:"regeneracao", nome:"Workshops de regeneração", desc:"Datas anunciadas no Magazine", campos:["data","pessoas","notas"]}
    ]},
   {id:"store", retirados:["molly"] /* produtos da folha a não mostrar: basta uma palavra do nome */, nome:"Eco Store", cor:"--c-store", foto:"loja-fachada.jpg", email:"sales@salemaecostore.com", whatsapp:"+351 968 727 036", whatsappNome:"WhatsApp da Eco Store", curto:"Pão, produtos biológicos e peças únicas",
-   intro:"Aberta das 8:00 às 13:00 e das 14:00 às 18:00. Produtos biológicos e locais. As peças únicas podem ser enviadas por correio para Portugal ou para o estrangeiro: diga-nos o que quer e enviamos o preço.",
+   intro:"Aberta das 8:00 às 13:00 e das 14:00 às 17:00. Produtos biológicos e locais. As peças únicas podem ser enviadas por correio para Portugal ou para o estrangeiro: diga-nos o que quer e enviamos o preço.",
    itens:[
     {id:"pao", nome:"Encomendar pão e pastelaria", desc:"Para o dia seguinte · encomendas até às 16h30", thumb:"pao-nicolay.jpg", campos:["data","paes","notas"]},
     {id:"manta-espinha", nome:"Manta / Blanket, 140 × 180 cm", desc:"30 € · várias cores, com franjas", fotos:["produto-mantas-espinha.jpg"], substitui:["Manta"],

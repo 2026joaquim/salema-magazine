@@ -39,7 +39,6 @@
   const NL_VENTO={cruzado:"zijwind","pouco vento":"weinig wind","terral (offshore)":"aflandig (offshore)","do mar (onshore)":"aanlandig (onshore)"};
   function padraoNL(k){
     let m;
-    if((m=k.match(/^(\d+ km\/h) (N|NE|E|SE|S|SO|O|NO)$/))) return m[1]+" "+({N:"N",NE:"NO",E:"O",SE:"ZO",S:"Z",SO:"ZW",O:"W",NO:"NW"})[m[2]];
     const parte=x=>dic[x]||padraoNL(x)||x;
     const noites=n=>n+(n==="1"?" nacht":" nachten");
     if((m=k.match(/^(\d{1,2}) (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)( \d{4})?( · .+)?$/))) return m[1]+" "+NL_MES[m[2]]+(m[3]||"")+(m[4]?" · "+m[4].slice(3).split(" · ").map(parte).join(" · "):"");
@@ -61,13 +60,16 @@
     if((m=k.match(/^(Claras|Escuras): (\d+)(?: no tabuleiro · (\d+) por colocar)?$/))) return (m[1]==="Claras"?"Licht":"Donker")+": "+m[2]+(m[3]!==undefined?" op het bord · nog "+m[3]+" te plaatsen":"");
     return null;
   }
-  const padrao=k=>lang==="nl"?padraoNL(k):null;
+  /* vento: as siglas mudam de língua para língua (em alemão e neerlandês, NO é nordeste) */
+  const RUMOS={en:{SO:"SW",O:"W",NO:"NW"},de:{NE:"NO",E:"O",SE:"SO",SO:"SW",O:"W",NO:"NW"},nl:{NE:"NO",E:"O",SE:"ZO",S:"Z",SO:"ZW",O:"W",NO:"NW"}};
+  function vento(k){ const m=k.match(/^(\d+ km\/h) (N|NE|E|SE|S|SO|O|NO)$/); if(!m) return null; return m[1]+" "+((RUMOS[lang]||{})[m[2]]||m[2]); }
+  const padrao=k=>vento(k)||(lang==="nl"?padraoNL(k):null);
 
   function traduzTexto(node){
     let orig;
     if(node.__i18nSet!==undefined&&node.__i18nSet===node.nodeValue) orig=node.__pt; else { orig=node.nodeValue; node.__pt=orig; }
     let alvo=orig;
-    if(lang!=="pt"){ const k=orig.trim(); if(precisa(k)||padrao(k)){ const tr=dic[k]||padrao(k); if(tr) alvo=orig.replace(k,()=>tr); else pend.add(k); } }
+    if(lang==="pt"){ const p=dic[orig.trim()]; if(p) alvo=orig.replace(orig.trim(),()=>p); } else { const k=orig.trim(); if(precisa(k)||padrao(k)){ const tr=dic[k]||padrao(k); if(tr) alvo=orig.replace(k,()=>tr); else pend.add(k); } }
     node.__i18nSet=alvo; if(node.nodeValue!==alvo) node.nodeValue=alvo;
   }
   function traduzAttrs(el){
@@ -78,7 +80,7 @@
       const st=el.__i18nA[a]; const cur=el.getAttribute(a);
       const orig=(st&&st.set===cur)?st.pt:cur;
       let alvo=orig;
-      if(lang!=="pt"){ const k=orig.trim(); if(precisa(k)||padrao(k)){ const tr=dic[k]||padrao(k); if(tr) alvo=tr; else pend.add(k); } }
+      if(lang==="pt"){ const p=dic[orig.trim()]; if(p) alvo=orig.replace(orig.trim(),()=>p); } else { const k=orig.trim(); if(precisa(k)||padrao(k)){ const tr=dic[k]||padrao(k); if(tr) alvo=tr; else pend.add(k); } }
       el.__i18nA[a]={pt:orig,set:alvo}; if(cur!==alvo) el.setAttribute(a,alvo);
     }
   }
@@ -139,10 +141,12 @@
     lang=c; window.I18N_LANG=c; store.set("lang",c); document.documentElement.lang=c;
     document.querySelectorAll("#lang-sel button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent.toLowerCase()===c)));
     dic={}; pend.clear();
-    if(c!=="pt"){ carregarMemoria(); await carregarDicionario(); }
+    if(c!=="pt"){ carregarMemoria(); await carregarDicionario(); } else await carregarPT();
     aplicar(document.body);
     document.dispatchEvent(new CustomEvent("lingua",{detail:c}));
   }
+  /* textos escritos em inglês (Eco Living), para quem lê em português */
+  async function carregarPT(){ try{ const r=await fetch("i18n/pt.json",{cache:"no-cache"}); if(r.ok&&lang==="pt") dic=await r.json(); }catch(e){} }
   async function carregarDicionario(){
     try{ const r=await fetch("i18n/"+lang+".json",{cache:"no-cache"}); if(r.ok){ const d=await r.json(); dic=Object.assign({},d,dic); } }catch(e){}
     dicionarioDaFolha();
@@ -159,7 +163,7 @@
     document.documentElement.lang=lang;
     seletor();
     if(lang!=="pt"){ carregarMemoria(); await carregarDicionario(); aplicar(document.body); }
-    else document.documentElement.classList.remove("i18n-espera");
+    else { document.documentElement.classList.remove("i18n-espera"); await carregarPT(); aplicar(document.body); }
     obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",iniciar); else iniciar();

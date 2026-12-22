@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=120">
+<link rel="stylesheet" href="estilo.css?v=127">
 <script>/* línguas: na 1.ª visita noutra língua, esconde o texto português até chegar a tradução (máx. 4 s) */
 (function(){try{var l=localStorage.getItem("lang");if(!l){var n=(navigator.languages||[navigator.language||""]).map(function(x){return String(x).slice(0,2).toLowerCase()});l="en";for(var i=0;i<n.length;i++){if(n[i]==="pt"||n[i]==="de"||n[i]==="es"||n[i]==="en"){l=n[i];break;}}}
 if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.className+=" i18n-espera";setTimeout(function(){document.documentElement.classList.remove("i18n-espera")},4000);}}catch(e){}})();</script>
@@ -52,12 +52,12 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <div class="avisos" id="avisos"><div class="empty">A carregar avisos…</div></div>
   </section>
   <section class="block">
-    <div class="eyebrow">Tempo, mar e surf</div>
-    <div class="meteo" id="meteo"><div class="empty">A carregar a previsão…</div></div>
-  </section>
-  <section class="block">
     <div class="eyebrow">Próximos eventos</div>
     <div class="events" id="eventos"><div class="empty">A carregar eventos…</div></div>
+  </section>
+  <section class="block">
+    <div class="eyebrow">Tempo, mar e surf</div>
+    <div class="meteo" id="meteo"><div class="empty">A carregar a previsão…</div></div>
   </section>
   <section class="ask" id="ask">
     <h2>Pergunte ao parque</h2>
@@ -83,7 +83,7 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
   <div class="card">
     <div class="insta"><div><b>As playlists do parque</b><p class="lead" style="font-size:.9rem">17 bandas sonoras do vale, para cada momento do dia, no Spotify.</p></div>
     <a class="btn" style="text-decoration:none" href="https://open.spotify.com/user/31cw4nh7oafbicmv24yopk5rwowm/playlists" target="_blank" rel="noopener">Ver todas</a></div>
-    <div style="display:flex;flex-wrap:wrap;margin-top:8px">
+    <details class="poi" style="margin-top:8px"><summary>Escolher uma playlist</summary><div style="display:flex;flex-wrap:wrap;margin-top:8px">
       <a class="btn ghost" style="text-decoration:none;margin:4px 4px 0 0" href="https://open.spotify.com/playlist/7vASnNmklPgkfObc91g0TK" target="_blank" rel="noopener" translate="no">morning mood 🌤️</a>
       <a class="btn ghost" style="text-decoration:none;margin:4px 4px 0 0" href="https://open.spotify.com/playlist/0hdpsHeBjhPJPaPpP07UAs" target="_blank" rel="noopener" translate="no">Vem Sol ☀️</a>
       <a class="btn ghost" style="text-decoration:none;margin:4px 4px 0 0" href="https://open.spotify.com/playlist/6UMEXZ1tWvKvhsAGMyrycd" target="_blank" rel="noopener" translate="no">Simplicidade 🪴</a>
@@ -101,27 +101,20 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
       <a class="btn ghost" style="text-decoration:none;margin:4px 4px 0 0" href="https://open.spotify.com/playlist/0IW5XPDTIrgGxrXU2wyqtq" target="_blank" rel="noopener" translate="no">night vibes 🦉</a>
       <a class="btn ghost" style="text-decoration:none;margin:4px 4px 0 0" href="https://open.spotify.com/playlist/2rrt6qiw6iGIMiYKTnhCXh" target="_blank" rel="noopener" translate="no">rainy days 🌦️</a>
       <a class="btn ghost" style="text-decoration:none;margin:4px 4px 0 0" href="https://open.spotify.com/playlist/2CXVYJKRAMu623mb556EYp" target="_blank" rel="noopener" translate="no">Tá de chuva 🌦️</a>
-    </div>
+    </div></details>
   </div>
   <div class="card reserva-card">
     <img class="secphoto" src="imagens/glamping-drone.jpg" alt="Tendas de glamping do Salema Eco Camp, entre os pinheiros" loading="lazy">
     <span class="eyebrow">Alojamento</span>
     <h2>Gostou? Volte a Salema.</h2>
     <p>Reserve a próxima estadia diretamente connosco, ao melhor preço, ou peça para prolongar a estadia atual.</p>
-    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
-      <a class="btn" style="text-decoration:none" data-reserva-link href="https://hotels.cloudbeds.com/pt-br/reservation/TEMxNd?currency=eur" target="_blank" rel="noopener">Ver disponibilidade e reservar</a>
-      <button class="btn ghost" type="button" data-pedido-reserva>Pedir reserva ou prolongar</button>
-    </div>
+    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="#reservar">Reservar alojamento</a></div>
     <p style="margin-top:.75rem">Ou fique o inverno connosco: <a href="https://www.salemaecocamp.com/estadas-de-longa-duracao/" target="_blank" rel="noopener">condições especiais para estadias de um mês ou mais</a>.</p>
   </div>
   <div class="card insta shuttle-mini">
     <img class="van-mini" src="imagens/shuttle-van.svg" alt="" width="72" height="44">
     <div><b>Shuttle grátis para a praia</b><p class="lead" style="font-size:.9rem">10:00 · 12:00 · 15:00 · 17:00, ida e volta. Reserve na receção.</p></div>
     <button class="btn" type="button" data-open="atividades:shuttle">Reservar</button>
-  </div>
-  <div class="card insta">
-    <div><b>Alguma coisa avariada?</b><p class="lead" style="font-size:.9rem">Diga-nos o local e envie a foto. Só a equipa vê.</p></div>
-    <button class="btn ghost" type="button" data-avaria>Avisar a equipa</button>
   </div>
 </div>
 
@@ -217,15 +210,6 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <a class="map" href="imagens/capa-desenho-pedro-pereira.jpg" target="_blank" rel="noopener"><img src="imagens/capa-desenho-pedro-pereira.jpg" alt="Mapa do Salema Eco Camp com as zonas numeradas de 1 a 30, desenhado por Pedro Pereira" loading="lazy"></a>
     <small class="lead" style="font-size:.8rem">Desenho de Pedro Pereira. Toque no mapa para o ver em tamanho grande.</small>
   </div>
-  <div class="card shuttle" id="shuttle">
-    <img class="van" src="imagens/shuttle-van.svg" alt="" width="200" height="120">
-    <span class="eyebrow">Grátis para hóspedes</span>
-    <h2>Shuttle para a Praia da Salema</h2>
-    <p>Temos um shuttle grátis entre o parque e a Praia da Salema. Há quatro horários por dia, ida e volta: <b translate="no">10:00 · 12:00 · 15:00 · 17:00</b>. Reserve o seu lugar na receção, por WhatsApp.</p>
-    <div class="horarios" id="shuttle-horas"></div>
-    <button class="btn" type="button" data-open="atividades:shuttle">Reservar o shuttle</button>
-    <div class="minhas-reservas" data-minhas-reservas hidden></div>
-  </div>
   <div class="card basecamp">
     <img class="secphoto" src="imagens/basecamp-caminhantes.jpg" alt="Dois caminhantes de mochila no Trilho dos Pescadores" loading="lazy">
     <span class="eyebrow">Salema Base Camp · Trilho dos Pescadores</span>
@@ -251,15 +235,7 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <a id="link-regulamento" href="https://www.salemaecocamp.com/wp-content/uploads/2026/10/Regulamento-Interno_2026.pdf" target="_blank" rel="noopener">Abrir o regulamento no site</a>
     <script>(function(){var a=document.getElementById("link-regulamento");function set(){var l=(document.documentElement.lang||"pt").toLowerCase();a.href=l.indexOf("pt")===0?"https://www.salemaecocamp.com/wp-content/uploads/2026/10/Regulamento-Interno_2026.pdf":"https://www.salemaecocamp.com/wp-content/uploads/2026/11/Internal_Regulation_2026_EN_Rev_5.pdf";}set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
   </div>
-  <div class="card">
-    <h2>Reservar alojamento</h2>
-    <p>Glamping, lodges, mobile homes, apartamentos ou campismo. Reserve diretamente connosco, ao melhor preço, ou peça à receção para prolongar a estadia atual.</p>
-    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
-      <a class="btn" style="text-decoration:none" data-reserva-link href="https://hotels.cloudbeds.com/pt-br/reservation/TEMxNd?currency=eur" target="_blank" rel="noopener">Ver disponibilidade e reservar</a>
-      <button class="btn ghost" type="button" data-pedido-reserva>Pedir reserva ou prolongar</button>
-    </div>
-  </div>
-  <div class="card natal" style="background:#7B2D3B;border-color:#7B2D3B;color:#fff">
+  <div class="card natal" data-fim="2026-12-22T18:00:00Z" style="background:#7B2D3B;border-color:#7B2D3B;color:#fff">
     <span class="eyebrow" style="color:#F2D7B6">Natal</span>
     <h2 style="color:#fff">Vouchers de Natal</h2>
     <p style="color:#fff">Este Natal, ofereça tempo: um voucher com preço fixo para uma estadia no Salema, para usar de novembro a março. Válido 12 meses. Peça até 22/12, às 18h, para receber antes do Natal.</p>
@@ -291,8 +267,9 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <h2>Contactos úteis</h2>
     <div class="eyebrow">Salema Eco Camp</div>
     <ul class="contacts">
-      <li><span>Receção / Portaria (24 horas)</span><b>+351 282 695 201</b></li>
-      <li><span>Receção / Portaria (24 horas)</span><b>+351 926 636 033</b></li>
+      <li><span>Receção (até às 17:00)</span><b>+351 282 695 201</b></li>
+      <li><span>Receção (até às 17:00)</span><b>+351 926 636 033</b></li>
+      <li><span>Restaurante Nazari (telefone)</span><b>+351 282 030 672</b></li>
       <li><span>Restaurante Nazari (WhatsApp: reservas e encomendas)</span><b>+351 938 903 456</b></li>
       <li><span>Eco Store</span><b>+351 968 727 036</b></li>
       <li><span>Atividades (só WhatsApp)</span><b>+351 961 956 143</b></li>
@@ -300,6 +277,7 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
       <li><span>Eco Store</span><b>sales@salemaecostore.com</b></li>
       <li><span>Atividades, Alma Mater e SER</span><b>atividades@salemaecocamp.com</b></li>
     </ul>
+    <p class="note">Depois das 17:00, os contactos da receção passam para o serviço noturno. Para emergências, respondemos 24 horas por dia.</p>
     <div class="eyebrow">Emergência e saúde</div>
     <ul class="contacts">
       <li><span>Número Europeu de Emergência</span><b>112</b></li>
@@ -455,6 +433,8 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
 
 
 </div></main>
+<script>/* cartões com data de fim: desaparecem sozinhos */
+document.querySelectorAll("[data-fim]").forEach(function(c){ if(new Date()>=new Date(c.getAttribute("data-fim"))) c.hidden=true; });</script>
 
 <nav class="tabs" aria-label="Navegação"><div class="in">
   <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
@@ -477,10 +457,10 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
 </div>
 
 <script src="config.js?v=120"></script>
-<script src="conteudo.js?v=120"></script>
-<script src="app.js?v=120"></script>
+<script src="conteudo.js?v=127"></script>
+<script src="app.js?v=127"></script>
 <script src="meteo.js?v=120"></script>
-<script src="i18n.js?v=122"></script>
+<script src="i18n.js?v=127"></script>
 <template id="tpl-sust">
   <div class="card sust">
     <span class="eyebrow">Sustentabilidade</span>

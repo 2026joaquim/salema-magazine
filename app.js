@@ -94,22 +94,20 @@ function extraFor(id){
       el("details",{class:"poi"}, el("summary",{text:"Horário semanal de yoga"}), el("div",{style:"margin-top:8px;display:flex;flex-direction:column;gap:12px"},
         ...dias.map(d=>el("div",{style:"display:flex;flex-direction:column;gap:4px"}, el("b",{text:d}),
           table(YOGA.filter(y=>y[0]===d).map(y=>[y[1]+" · "+y[2], y[3]])))),
-        el("small",{class:"lead",text:"Sem aulas à quinta-feira. Horários sujeitos a alteração."}),
-        flyer("alma-horario-yoga.jpg","Horário semanal de yoga do Alma Mater"))),
-      el("details",{class:"poi"}, el("summary",{text:"As aulas de yoga"}), el("div",{style:"margin-top:8px"}, descs(YOGA_DESC))),
+        el("small",{class:"lead",text:"Sem aulas à quinta-feira. Horários sujeitos a alteração."}))),
+      el("details",{class:"poi"}, el("summary",{text:"As aulas de yoga"}), el("div",{style:"margin-top:8px"}, descs(YOGA_DESC.filter(y=>!aulaParada(y[0]))))),
       el("details",{class:"poi"}, el("summary",{text:"Preçário das massagens"}), el("div",{style:"margin-top:8px;display:flex;flex-direction:column;gap:12px"},
-        table(MASSAGENS), flyer("alma-precario-massagens.jpg","Preçário das massagens do Alma Mater"))),
+        table(MASSAGENS))),
       el("details",{class:"poi"}, el("summary",{text:"As massagens e terapias"}), el("div",{style:"margin-top:8px"}, descs(MASSAGEM_DESC))),
       el("ul",{class:"note",style:"margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px"}, ...ALMA_REGRAS.map(r=>el("li",{text:r}))));
   }
   if(id==="ser") return el("div",{style:"display:flex;flex-direction:column;gap:12px"}, gallery(GALERIAS.ser), el("p",{class:"note",text:NOTA_SER}),
-    botaoPegada(), sustCard(), botaoPegada());
+    sustCard(), botaoPegada());
   if(id==="store") return el("div",{style:"display:flex;flex-direction:column;gap:10px"}, zeroWaste(), gallery(GALERIAS.store),
     el("details",{class:"poi"}, el("summary",{text:"Pão e pastelaria: produtos e preços"}),
       el("div",{style:"margin-top:8px;display:flex;flex-direction:column;gap:12px"},
         ...PADARIAS.map(([nome,hora,lista,folheto])=>el("div",{style:"display:flex;flex-direction:column;gap:6px"},
           el("b",{text:nome}), el("small",{class:"lead",text:"Chega "+hora+"."}),
-          folheto ? el("a",{href:"imagens/"+folheto,target:"_blank",rel:"noopener"}, img(folheto,"Folheto "+nome,{style:"width:100%;border-radius:12px;display:block"})) : null,
           table(lista.map(([p,v])=>[p,eur(v)])))),
         el("p",{class:"note",text:PAO_NOTA}))));
   if(id==="atividades") return ativExtra();
@@ -163,10 +161,10 @@ function zeroWaste(){
   const c=Z.cosmetica||null;
   const ativa=c&&(!c.ate||diasAte(c.ate)>=0);
   box.append(el("div",{class:"zw-bloco zw-cosm"},
-    el("span",{class:"eyebrow",text:"Produto ecológico de cosmética da semana"}),
+    el("span",{class:"eyebrow",text:ativa?"Produto ecológico de cosmética da semana":"Cosmética ecológica"}),
     ativa ? el("div",{class:"zw-destaque"}, c.foto?img(c.foto,c.nome,{class:"zw-foto-g"}):null,
       el("div",{class:"zw-info"}, el("b",{text:c.nome}), c.desc?el("small",{text:c.desc}):null, zwPreco(c.preco,Z.cosmeticaDesconto||20)))
-      : el("p",{class:"zw-breve",text:"Em breve, o primeiro produto da semana."}),
+      : null,
     el("p",{class:"zw-txt",text:Z.textoCosmetica})));
   return box;
 }
@@ -230,7 +228,7 @@ function openSection(id){
     s.foto ? img(s.foto,s.nome,{class:"secphoto"}) : null,
     el("div",{class:"sechead",style:`--sc:var(${s.cor})`}, el("h1",{text:s.nome}), el("p",{class:"lead",text:s.intro})),
     extraFor(s.id),
-    el("div",{class:"items"}, ...s.itens.map(it=>el("div",{class:"item"},
+    el("div",{class:"items"}, ...s.itens.filter(it=>!it.oculto).map(it=>el("div",{class:"item"},
       (it.fotos||it.thumb) ? img((it.fotos||[it.thumb])[0],"",{class:"thumb"}) : null,
       el("div",{class:"info"}, el("b",{text:it.nome}), el("small",{text:it.desc})),
       it.link ? el("a",{class:"btn small",style:"text-decoration:none",href:it.link,target:"_blank",rel:"noopener",text:it.linkTexto||"Abrir"})
@@ -606,7 +604,7 @@ function renderAvisos(list){
   list.forEach(a=>{
     const t=(a.tipo||"info").toLowerCase();
     box.append(el("div",{class:"aviso"+(t==="alerta"?" alerta":"")+(t==="laranja"?" laranja":"")}, el("span",{class:"tag "+(AVISO_LABEL[t]?t:"info"),text:AVISO_LABEL[t]||"Info"}),
-      el("p",{}, isNovo("a",chaveAviso(a))?el("span",{class:"novo",style:"margin-right:6px;vertical-align:1px",text:"Novo"}):null, a.setor?el("b",{text:a.setor+(t==="alerta"||t==="laranja"?"":": ")}):null, a.texto||"", a.site?el("a",{class:"aviso-link",href:a.site,target:"_blank",rel:"noopener",text:a.siteTexto||"Saber mais"}):null), el("time",{text:fmtDate(a.data)})));
+      el("p",{}, isNovo("a",chaveAviso(a))?el("span",{class:"novo",style:"margin-right:6px;vertical-align:1px",text:"Novo"}):null, a.setor?el("b",{text:a.setor+(t==="alerta"||t==="laranja"?"":": ")}):null, (a.texto||"")+(a.site?" ":""), a.site?el("a",{class:"aviso-link",href:a.site,target:"_blank",rel:"noopener",text:a.siteTexto||"Saber mais"}):null), el("time",{text:fmtDate(a.data)})));
   });
 }
 function contactoHref(c){
@@ -638,7 +636,7 @@ function renderEventos(list){
       ? el("img",{src:fotoURL(capaSrc),alt:(e.banner?"":"Cartaz: ")+(e.titulo||""),loading:"lazy"})
       : el("div",{class:"ev-sem"}, el("b",{text:String(+d||"")}), el("span",{text:MESES[(+m||1)-1]}));
     box.append(el("button",{class:"evcard",type:"button",onclick:()=>abrirEvento(e)},
-      el("span",{class:"ev-capa"}, capa, el("span",{class:"ev-data",text:diaMes(e.data,true)}), isNovo("e",chaveEvento(e))?el("span",{class:"novo ev-novo",text:"Novo"}):null),
+      el("span",{class:"ev-capa"+(e.banner?"":" cartaz")}, capa, el("span",{class:"ev-data",text:diaMes(e.data,true)}), isNovo("e",chaveEvento(e))?el("span",{class:"novo ev-novo",text:"Novo"}):null),
       el("span",{class:"ev-cap"}, el("small",{text:e.tipo||"Evento"}), el("b",{text:e.titulo||""}))));
   });
 }
@@ -752,14 +750,14 @@ const SUGESTOES=["A que horas é o pequeno-almoço?","Como vou a pé para a prai
 function contexto(){
   const t=[];
   t.push("SALEMA ECO CAMP: parque de campismo e glamping ecológico em Budens, Algarve (Quinta dos Carriços, Praia da Salema, 8650-196 Budens), a 1,2 km da Praia da Salema, no Trilho dos Pescadores da Rota Vicentina. Aberto todo o ano. Telefone "+(C.TELEFONE_PARQUE||"")+".");
-  t.push("CONTACTOS: Receção/Portaria 24 horas +351 282 695 201 ou +351 926 636 033; Restaurante Nazari: mesas, encomendas, pequeno-almoço e dúvidas só por WhatsApp +351 938 903 456; aniversários, jantares de grupo, team building e eventos por email reservas.nazari@salemaecocamp.com; Eco Store +351 968 727 036; Atividades +351 961 956 143 (só WhatsApp). EMERGÊNCIA: 112 (Número Europeu de Emergência); Linha Saúde 24 +351 808 24 24 24; Bombeiros de Vila do Bispo +351 282 639 285; GNR de Vila do Bispo +351 282 630 010. Numa emergência médica ou de segurança, diga sempre primeiro para ligar o 112.");
+  t.push("CONTACTOS: Receção +351 282 695 201 ou +351 926 636 033, aberta até às 17:00; depois das 17:00 responde o serviço noturno; emergências no parque 24 horas; Restaurante Nazari: telefone +351 282 030 672 ou WhatsApp +351 938 903 456 (mesas, encomendas, pequeno-almoço e dúvidas); aniversários, jantares de grupo, team building e eventos por email reservas.nazari@salemaecocamp.com; Eco Store +351 968 727 036; Atividades +351 961 956 143 (só WhatsApp). EMERGÊNCIA: 112 (Número Europeu de Emergência); Linha Saúde 24 +351 808 24 24 24; Bombeiros de Vila do Bispo +351 282 639 285; GNR de Vila do Bispo +351 282 630 010. Numa emergência médica ou de segurança, diga sempre primeiro para ligar o 112.");
   t.push("ANÚNCIOS DO MAGAZINE: só anúncios de entreajuda entre hóspedes, no espírito de comunidade e de campismo (boleias, empréstimos, trocas, ajuda, playdates entre crianças com os pais presentes). É proibido fazer anúncios comerciais (vender produtos ou serviços, publicidade, angariar clientes); a equipa retira os que não cumpram. O anúncio fica visível de 1 a 7 dias, à escolha de quem o publica.");
   t.push("CAMPISMO (regras a partir de 20 de novembro de 2026): parcelas reservadas (incluindo a zona 2): check-in a partir das 13:00 e check-out até às 12:00; campismo livre: área reservada só para tendas de quem chega a pé ou de bicicleta (caminhantes da Rota Vicentina e do Trilho dos Pescadores, mais distraídos ou que chegam fora de horas), sem reserva, apresentando-se ao balcão; não há campismo livre para caravanas, autocaravanas, carros com tenda ou outras modalidades, que reservam uma parcela; chegada a qualquer hora a partir das 8:00, se houver lugar, e check-out até às 12:00. Cancelamento das parcelas reservadas: as mesmas condições dos alojamentos (política de cancelamento no site). Parcelas reservadas online no site (pequena 15–29 m², média 30–49 m², grande 50–59 m², XL 60–80 m²): ao reservar paga-se um depósito, só para garantir o lugar, descontado no check-in (o valor aparece no motor de reservas ao escolher as datas; não indicar valores); paga-se o preço diário da tabela (preço da parcela por noite, a partir de dezembro de 2026; pessoas, equipamento e eletricidade pagam-se à parte: época baixa, de 1 de outubro a 30 de junho: pequena 10 €, média 12,50 €, grande 16 €, XL 18 €; época média/alta, julho e setembro: pequena 12,50 €, média 15 €, grande 20 €, XL 25 €; época alta, agosto: pequena 14 €, média 22 €, grande 24 €, XL 30 €; nas parcelas estão incluídos todos os veículos que caibam dentro da parcela (carro, mota, atrelado); um carro que não caiba paga como carro extra; o cartão ACSI só vale nas parcelas pequenas, médias e grandes; extras por noite (baixa / média / alta): adulto 6,30 / 7,90 / 8,60 €, criança dos 6 aos 11 anos 4,00 / 4,80 / 5,50 €, cão 3,70 / 4,20 / 4,70 €, carro extra 5,50 / 6,80 / 8,20 €, eletricidade 6,30 €; o campismo livre tem a sua própria tabela, por tipo de tenda ou veículo; para um valor completo, indicar a calculadora do Magazine); mínimo de 2 noites; a receção atribui a parcela dentro do tipo reservado. A zona 2 é só para quem tem reserva (sem reserva não se acampa nem estaciona na zona 2). O campismo livre continua numa vasta área, sem reserva, por ordem de chegada e sem garantia de lugar, sem estadia mínima. Idades: até aos 5 anos não pagam; dos 6 aos 11 anos pagam como criança; a partir dos 12 anos como adulto; a taxa de resíduos (0,30 € por pessoa e noite) aplica-se a partir dos 6 anos. Descontos: cartões ACSI, ADAC CampCard e Camping Key Europe (23 € por noite em época baixa, não acumulável); cartões Siesta Camper e Mundo Campista 10%, exceto eletricidade; famílias com 3 crianças até aos 11 anos 10%; ciclistas com tenda 10%. Os descontos não são acumuláveis entre si. Estadas de 30 noites ou mais no campismo, de 1 de outubro a 31 de maio: condições especiais, falar com reservas@salemaecocamp.com.");
   if(window.METEO_RESUMO) t.push(window.METEO_RESUMO);
   t.push("PRAIAS: a lista do Magazine vai da Arrifana e Bordeira (Carrapateira) até à Meia Praia (Lagos, ideal para kitesurf). Câmaras ao vivo MEO Beachcam: Praia da Luz, Meia Praia, Sagres (Martinhal), Cordoama, Amado, Arrifana. BANDEIRA AZUL 2026 (praias perto): Salema, Burgau, Zavial, Ingrina, Martinhal, Tonel, Cordoama, Castelejo, Praia da Luz e Arrifana. Boca do Rio, Beliche e Amado não têm Bandeira Azul em 2026.");
-  t.push("SHUTTLE GRÁTIS para a Praia da Salema, para hóspedes. Reserva-se na receção por WhatsApp (+351 926 636 033), no Magazine em Parque ou na página inicial."+((window.SHUTTLE_HORAS||[]).length?" Horários (ida e volta): "+SHUTTLE_HORAS.join(", ")+".":" Os horários dá-os a receção."));
+  t.push("SHUTTLE GRÁTIS para a Praia da Salema, para hóspedes. Reserva-se na receção por WhatsApp (+351 926 636 033), no Magazine na página inicial ou em Reservar › Eco-atividades."+((window.SHUTTLE_HORAS||[]).length?" Horários (ida e volta): "+SHUTTLE_HORAS.join(", ")+".":" Os horários dá-os a receção."));
   t.push("SALEMA BASE CAMP: caminhar o Trilho dos Pescadores (5 etapas, 77,5 km, Carrapateira a Lagos) dormindo sempre no parque; o parque trata da logística (leva de manhã, vai buscar ao fim do dia). Reservas do Base Camp: reservas@salemaecocamp.com ou +351 282 695 201. Não há pedidos de transfer de etapa pelo Magazine.");
-  t.push("ALOJAMENTO: reservas online em "+document.querySelector("[data-reserva-link]")?.href+" ou pedido de reserva/prolongar estadia no Magazine (Parque › Reservar alojamento), que vai para a receção e para reservas@salemaecocamp.com. Tipos: glamping (tendas Inländ, yurt, tipi, safari, dome), Eco Lodge, mobile homes T2/T3, apartamentos e estúdios, e campismo. Algumas tendas fecham de novembro a março. VALES-PRESENTE: estadias, massagens, jantares no Nazari e atividades; pedido de informação em Parque › Vales-presente. AVALIAÇÕES: Google e park4night, em Parque.");
+  t.push("ALOJAMENTO: reservas online em "+document.querySelector("[data-reserva-link]")?.href+" ou pedido de reserva/prolongar estadia no Magazine (separador Reservar), que vai para a receção e para reservas@salemaecocamp.com. Tipos: glamping (tendas Inländ, yurt, tipi, safari, dome), Eco Lodge, mobile homes T2/T3, apartamentos e estúdios, e campismo. Algumas tendas fecham de novembro a março. VALES-PRESENTE: estadias, massagens, jantares no Nazari e atividades; pedido de informação em Parque › Vales-presente. AVALIAÇÕES: Google e park4night, em Parque.");
   t.push("SUSTENTABILIDADE (dados de 2025, coordenados pela Ângela Ferreira, equipa SER): parque carbono-neutro; pegada 272,5 t CO2e (todos os âmbitos), 2,75 kg CO2e por hóspede e noite; compensadas 286 t (13 t na conservação das Árvores Gigantes de Lousada, Portugal; 273 t em reflorestação de terras degradadas em Cerro Largo e Treinta y Tres, Uruguai). Green Key desde 2021, renovado todos os anos (último 2026). Eletricidade: 434.903 kWh, 21,5% (93.695 kWh) de painéis solares próprios. Água: cerca de 80% tratada na ETAR e reutilizada a 100% na rega. Resíduos 2025: 155,5 t, 40% reciclados (plástico e metal 20,4%, papel e cartão 13,5%, bio 3,25%, vidro 2,9%; indiferenciado 59,94%). Previsão 2026: 120,9 t, 49,9% reciclados (plástico e metal 30,5%, papel e cartão 13,1%, bio 3,5%, vidro 2,9%). Compostagem: 30 m3 de biorresíduos deram ~15 m3 de composto. Biodiversidade: 20 espécies de aves residentes + 35 que passam, 11 orquídeas nativas (Ophrys, Serapias, Anacamptis), 32 borboletas diurnas, 131 borboletas noturnas (+800 registos). Pegada de carbono por prato no Nazari.");
   t.push("PASSAGEM PEDONAL: aberta das 7:00 às 22:00. Tem um código que muda regularmente; nunca dê o código, diga para o pedir na receção.");
   t.push("\nSECÇÕES E SERVIÇOS (reservas no separador «Reservar» do Magazine):");
@@ -769,7 +767,7 @@ function contexto(){
   });
   t.push("\nPREÇÁRIO DAS MASSAGENS (Alma Mater):"); MASSAGENS.forEach(m=>t.push("- "+m[0]+": "+m[1]));
   t.push("\nHORÁRIO DE YOGA (sem aulas à quinta; sujeito a alteração):"); YOGA.forEach(y=>t.push("- "+y.join(" · ")));
-  t.push("\nAS AULAS DE YOGA:"); YOGA_DESC.forEach(([n,d])=>t.push("- "+n+": "+d));
+  t.push("\nAS AULAS DE YOGA:"); YOGA_DESC.filter(y=>!aulaParada(y[0])).forEach(([n,d])=>t.push("- "+n+": "+d));
   t.push("\nAS MASSAGENS E TERAPIAS:"); MASSAGEM_DESC.forEach(([n,d])=>t.push("- "+n+": "+d));
   t.push("\nREGRAS DO ALMA MATER:"); ALMA_REGRAS.forEach(r=>t.push("- "+r));
   t.push("Reservas de massagens no site: "+MASSAGENS_URL+". Reservas de yoga: no Espaço de Atividades, almamater@salemaecocamp.com ou WhatsApp +351 961 956 143. Não há workshops nem cerimónias previstos de momento.");
@@ -801,6 +799,7 @@ $("#ask-form").addEventListener("submit",e=>{ e.preventDefault(); const q=$("#as
 SUGESTOES.forEach(s=>$("#ask-sug").append(el("button",{type:"button",onclick:()=>{ $("#ask-q").value=s; ask(s); },text:s})));
 
 /* ---------- conteúdo vindo da folha de gestão ---------- */
+function aulaParada(n){ return (window.AULAS_PARADAS||[]).some(p=>String(n||"").includes(p)); }
 const precoNum = v => { const n=parseFloat(String(v).replace(/[^\d,.-]/g,"").replace(",",".")); return isNaN(n)?0:n; };
 const precoTxt = v => { v=String(v||"").trim(); if(!v) return ""; return /€|consulta|grátis|gratuit/i.test(v)?v:(v+" €"); };
 const grupoPor = (rows,key) => { const m=new Map(); rows.forEach(r=>{ const k=r[key]||""; if(!m.has(k)) m.set(k,[]); m.get(k).push(r); }); return m; };
@@ -839,7 +838,7 @@ function aplicarConteudo(c){
       grupos:[...grupoPor(rows,"grupo")].map(([g,rs])=>({nome:g||undefined, itens:rs.filter(r=>r.prato).map(r=>[r.prato, precoTxt(r.preco), r.descricao||"", (r.tipo||"").toLowerCase(), String(r.pegada||"").toLowerCase().charAt(0)])}))}));
   }
   if(c.yoga){
-    window.YOGA=c.yoga.filter(r=>r.aula).map(r=>[r.dia,r.hora,r.aula,precoTxt(r.preco)]);
+    window.YOGA=c.yoga.filter(r=>r.aula&&!aulaParada(r.aula)).map(r=>[r.dia,r.hora,r.aula,precoTxt(r.preco)]);
     const y=alma&&alma.itens.find(i=>i.id==="yoga"); if(y) y.tipoOpts=YOGA.map(v=>v[0]+" "+v[1]+" · "+v[2]+" · "+v[3]);
   }
   if(c.massagens) window.MASSAGENS=c.massagens.filter(r=>r.nome).map(r=>[r.nome,precoTxt(r.preco)]);
