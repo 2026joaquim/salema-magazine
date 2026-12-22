@@ -7,16 +7,18 @@
 window.MASSAGENS=[["Facial Lift 30 min","35 €"],["Pescoço e ombros 30 min","35 €"],["Clássica relaxante com óleo 45 min","45 €"],["Drenagem linfática 45 min","45 €"],["Facial Lift 45 min","45 €"],["Deep Tissue 45 min","50 €"],["Clássica relaxante com óleo 60 min","55 €"],["Drenagem linfática 60 min","55 €"],["Facial Lift 60 min","55 €"],["Deep Tissue 60 min","60 €"],["Clássica relaxante com óleo 90 min","80 €"],["Massagem ayurvédica 75 min","90 €"],["Reflexologia podal 30 min","35 €"],["Reflexologia podal 45 min","45 €"],["Reflexologia podal 60 min","55 €"],["Massagem na cadeira 45 min","40 €"],["Kobido, lifting natural da fáscia 60 min","55 €"],["Massagem personalizada com o terapeuta","sob consulta"]];
 /* Horário de yoga: [dia, hora, aula, preço] */
 window.YOGA=[
-  ["Segunda","17:30–18:30","Yoga Nidra com Paul","15 €"],
+  ["Segunda","17:00–18:00","Yoga Nidra com Paul","15 €"],
   ["Quarta","9:30–10:45","Power Yoga com Sara Soldado","15 €"],
-  ["Quarta","17:30–18:30","Yoga Nidra com Paul","15 €"],
-  ["Sexta","17:30–18:30","Yoga Nidra com Paul","15 €"],
-  ["Sábado","17:30–18:30","Yoga Nidra com Paul","15 €"]
+  ["Quarta","17:00–18:00","Yoga Nidra com Paul","15 €"],
+  ["Sexta","17:00–18:00","Yoga Nidra com Paul","15 €"],
+  ["Sábado","17:00–18:00","Yoga Nidra com Paul","15 €"]
 ];
 
 /* Aulas paradas: basta uma palavra do nome. Ficam escondidas no horário, no formulário e nas descrições,
    mesmo que continuem na folha do Google. Apagar a palavra quando a aula voltar (Mukta: primavera de 2027). */
 window.AULAS_PARADAS=["Mukta","Yoga Sādhanā"];
+/* Horas corrigidas: enquanto a folha do Google tiver a hora antiga, o Magazine mostra a nova. ["aula","hora na folha","hora certa"] */
+window.AULAS_HORA=[["Yoga Nidra com Paul","17:30–18:30","17:00–18:00"]];
 /* Descrições das massagens e das aulas (Alma Mater) */
 window.MASSAGEM_DESC=[
   ["Clássica relaxante com óleo","Massagem suave e fluida, com óleo morno, que acalma os músculos, reduz o stress e promove um relaxamento profundo."],

@@ -800,6 +800,7 @@ SUGESTOES.forEach(s=>$("#ask-sug").append(el("button",{type:"button",onclick:()=
 
 /* ---------- conteúdo vindo da folha de gestão ---------- */
 function aulaParada(n){ return (window.AULAS_PARADAS||[]).some(p=>String(n||"").includes(p)); }
+function horaCerta(r){ const h=(window.AULAS_HORA||[]).find(x=>x[0]===r.aula&&x[1]===r.hora); return h?h[2]:r.hora; }
 const precoNum = v => { const n=parseFloat(String(v).replace(/[^\d,.-]/g,"").replace(",",".")); return isNaN(n)?0:n; };
 const precoTxt = v => { v=String(v||"").trim(); if(!v) return ""; return /€|consulta|grátis|gratuit/i.test(v)?v:(v+" €"); };
 const grupoPor = (rows,key) => { const m=new Map(); rows.forEach(r=>{ const k=r[key]||""; if(!m.has(k)) m.set(k,[]); m.get(k).push(r); }); return m; };
@@ -838,7 +839,7 @@ function aplicarConteudo(c){
       grupos:[...grupoPor(rows,"grupo")].map(([g,rs])=>({nome:g||undefined, itens:rs.filter(r=>r.prato).map(r=>[r.prato, precoTxt(r.preco), r.descricao||"", (r.tipo||"").toLowerCase(), String(r.pegada||"").toLowerCase().charAt(0)])}))}));
   }
   if(c.yoga){
-    window.YOGA=c.yoga.filter(r=>r.aula&&!aulaParada(r.aula)).map(r=>[r.dia,r.hora,r.aula,precoTxt(r.preco)]);
+    window.YOGA=c.yoga.filter(r=>r.aula&&!aulaParada(r.aula)).map(r=>[r.dia,horaCerta(r),r.aula,precoTxt(r.preco)]);
     const y=alma&&alma.itens.find(i=>i.id==="yoga"); if(y) y.tipoOpts=YOGA.map(v=>v[0]+" "+v[1]+" · "+v[2]+" · "+v[3]);
   }
   if(c.massagens) window.MASSAGENS=c.massagens.filter(r=>r.nome).map(r=>[r.nome,precoTxt(r.preco)]);
