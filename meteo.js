@@ -132,6 +132,7 @@ function mares(mar,dia){
 function estrelas(s){ return el("span",{class:"stars","aria-label":ROTULO[s]+" ("+s+" de 5)"}, "★".repeat(s)+"☆".repeat(5-s)); }
 
 let estado=null, diaSel=0, todas=false;
+  let surfAberto=innerWidth>=900;
 function desenhar(){
   const {prev,mar}=estado; const L=prev[0], M=mar[0];
   const hoje=L.daily.time[0];
@@ -165,8 +166,8 @@ function desenhar(){
   const dia=dias[diaSel]||dias[0];
   const lista=PRAIAS.map((p,i)=>({p, n: prev[i]&&mar[i]?nota(p,mar[i],prev[i],dia):null})).filter(x=>x.n);
   lista.sort((a,b)=>b.n.s-a.n.s || (b.p.aqui?1:0)-(a.p.aqui?1:0));
-  box.append(el("div",{class:"mt-surf"},
-    el("div",{class:"row"}, el("h3",{text:"Surf nas praias da zona"}), el("span",{class:"mt-paraiso",text:"Surf Paradise 🏄"})),
+  const surf=el("details",{class:"mt-surf"},
+    el("summary",{class:"row"}, el("h3",{text:"Surf nas praias da zona"}), el("span",{class:"mt-paraiso",text:"Surf Paradise 🏄"})),
     el("div",{class:"chips mt-chips",role:"group","aria-label":"Dia"}, ...dias.map((d,i)=>{ const dt=new Date(d+"T12:00");
       return el("button",{class:"chip",type:"button","aria-pressed":String(i===diaSel),onclick:()=>{diaSel=i;desenhar();},text:i===0?"Hoje":i===1?"Amanhã":SEMANA[dt.getDay()]+" "+dt.getDate()}); })),
     el("ol",{class:"mt-praias"}, ...(todas?lista:lista.filter(x=>x.p.destaque)).map(({p,n})=>el("li",{class:p.aqui?"aqui":""},
@@ -176,7 +177,8 @@ function desenhar(){
       el("small",{class:"mt-pdet",text: n.s===0?"Mar sem ondas para surf": r1(n.h)+" m"+(n.T?" · "+Math.round(n.T)+" s":"")+(n.tipoVento?" · vento "+n.tipoVento:"")})))),
     lista.length>lista.filter(x=>x.p.destaque).length ? el("button",{class:"btn ghost small",type:"button",style:"align-self:flex-start",onclick:()=>{todas=!todas;desenhar();},text:todas?"Mostrar só as 5 mais perto":"Ver mais praias ("+(lista.length-lista.filter(x=>x.p.destaque).length)+"), da Arrifana à Meia Praia"}) : null,
     el("div",{class:"mt-legenda"}, el("span",{}, bandeira(), "Bandeira Azul 2026"), ...Object.keys(ICONES).map(k=>el("span",{}, icones(k), ICONES[k][0]))),
-    el("p",{class:"note",text:"Previsão automática e aproximada, para a manhã (7h–13h). As câmaras ao vivo são do MEO Beachcam. Antes de entrar na água, veja as condições no local e respeite as bandeiras e o nadador-salvador. Aulas de surf com a Surf Planet: Reservar › Atividades."})));
+    el("p",{class:"note",text:"Previsão automática e aproximada, para a manhã (7h–13h). As câmaras ao vivo são do MEO Beachcam. Antes de entrar na água, veja as condições no local e respeite as bandeiras e o nadador-salvador. Aulas de surf com a Surf Planet: Reservar › Atividades."}));
+  surf.open=surfAberto; surf.addEventListener("toggle",()=>{surfAberto=surf.open;}); box.append(surf);
 
   /* resumo para a assistente */
   try{

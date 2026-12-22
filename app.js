@@ -603,8 +603,14 @@ function renderAvisos(list){
   list=[...list].sort((a,b)=>peso(b)-peso(a));
   list.forEach(a=>{
     const t=(a.tipo||"info").toLowerCase();
-    box.append(el("div",{class:"aviso"+(t==="alerta"?" alerta":"")+(t==="laranja"?" laranja":"")}, el("span",{class:"tag "+(AVISO_LABEL[t]?t:"info"),text:AVISO_LABEL[t]||"Info"}),
-      el("p",{}, isNovo("a",chaveAviso(a))?el("span",{class:"novo",style:"margin-right:6px;vertical-align:1px",text:"Novo"}):null, a.setor?el("b",{text:a.setor+(t==="alerta"||t==="laranja"?"":": ")}):null, (a.texto||"")+(a.site?" ":""), a.site?el("a",{class:"aviso-link",href:a.site,target:"_blank",rel:"noopener",text:a.siteTexto||"Saber mais"}):null), el("time",{text:fmtDate(a.data)})));
+    const novo=isNovo("a",chaveAviso(a))?el("span",{class:"novo",style:"margin-right:6px;vertical-align:1px",text:"Novo"}):null;
+    const link=a.site?el("a",{class:"aviso-link",href:a.site,target:"_blank",rel:"noopener",text:a.siteTexto||"Saber mais"}):null;
+    const cls="aviso"+(t==="alerta"?" alerta":"")+(t==="laranja"?" laranja":""), tag=el("span",{class:"tag "+(AVISO_LABEL[t]?t:"info"),text:AVISO_LABEL[t]||"Info"});
+    /* alertas ficam sempre abertos; os outros avisos com título abrem ao tocar */
+    if(t==="alerta"||!a.setor){ box.append(el("div",{class:cls}, tag, el("p",{}, novo, a.setor?el("b",{text:a.setor}):null, (a.texto||"")+(a.site?" ":""), link), el("time",{text:fmtDate(a.data)}))); return; }
+    const d=el("details",{class:cls+" fechavel"}, el("summary",{}, tag, el("b",{text:a.setor}), novo), el("p",{}, (a.texto||"")+(a.site?" ":""), link), el("time",{text:fmtDate(a.data)}));
+    if(innerWidth>=900) d.open=true;
+    box.append(d);
   });
 }
 function contactoHref(c){

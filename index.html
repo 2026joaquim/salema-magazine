@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -15,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=127">
+<link rel="stylesheet" href="estilo.css?v=132">
 <script>/* línguas: na 1.ª visita noutra língua, esconde o texto português até chegar a tradução (máx. 4 s) */
 (function(){try{var l=localStorage.getItem("lang");if(!l){var n=(navigator.languages||[navigator.language||""]).map(function(x){return String(x).slice(0,2).toLowerCase()});l="en";for(var i=0;i<n.length;i++){if(n[i]==="pt"||n[i]==="de"||n[i]==="es"||n[i]==="en"){l=n[i];break;}}}
 if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.className+=" i18n-espera";setTimeout(function(){document.documentElement.classList.remove("i18n-espera")},4000);}}catch(e){}})();</script>
@@ -36,17 +37,7 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <iframe src="mapa-vivo.html?embed=1" title="Mapa vivo do Salema Eco Camp: toque nos pontos para saber mais" loading="eager"></iframe>
     <figcaption><span>Mapa vivo · toque nos pontos</span><a href="mapa-vivo.html" target="_blank" rel="noopener">Ecrã inteiro ›</a></figcaption>
   </figure>
-  <section class="block">
-    <h1>Aqui, cada gesto conta.</h1>
-    <p class="lead">Aqui trabalhamos o turismo do futuro, onde menos é mais. O Salema Eco Camp é um espaço carbono-neutro e zero waste, onde a ecologia e a sustentabilidade estão no centro de tudo o que fazemos. Só o conseguimos com a sua ajuda: separe o lixo, faça compostagem, poupe água e energia.</p>
-    <a href="#reservar" data-abrir-ser>Como trabalhamos a sustentabilidade</a>
-  </section>
   <div class="card minhas-reservas" data-minhas-reservas hidden></div>
-  <div class="card push-card" id="push-card" hidden>
-    <div class="push-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-    <div class="push-txt"><b id="push-titulo">Receber as novidades no telemóvel</b><p class="lead" id="push-msg" style="font-size:.88rem">Avisos do parque, eventos e a nova ementa, assim que saem.</p></div>
-    <button class="btn" type="button" id="push-btn">Ativar</button>
-  </div>
   <section class="block">
     <div class="eyebrow">Avisos do parque</div>
     <div class="avisos" id="avisos"><div class="empty">A carregar avisos…</div></div>
@@ -55,6 +46,15 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <div class="eyebrow">Próximos eventos</div>
     <div class="events" id="eventos"><div class="empty">A carregar eventos…</div></div>
   </section>
+  <section class="block">
+    <div class="eyebrow">Reservar e encomendar</div>
+    <div class="sections" id="home-sections"></div>
+  </section>
+  <div class="card insta shuttle-mini">
+    <img class="van-mini" src="imagens/shuttle-van.svg" alt="" width="72" height="44">
+    <div><b>Shuttle grátis para a praia</b><p class="lead" style="font-size:.9rem">10:00 · 12:00 · 15:00 · 17:00, ida e volta. Reserve na receção.</p></div>
+    <button class="btn" type="button" data-open="atividades:shuttle">Reservar</button>
+  </div>
   <section class="block">
     <div class="eyebrow">Tempo, mar e surf</div>
     <div class="meteo" id="meteo"><div class="empty">A carregar a previsão…</div></div>
@@ -67,19 +67,24 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
     <div class="answer" translate="no" id="ask-a" hidden></div>
   </section>
   <section class="block">
-    <div class="eyebrow">Reservar e encomendar</div>
-    <div class="sections" id="home-sections"></div>
+    <h1>Aqui, cada gesto conta.</h1>
+    <p class="lead">Aqui trabalhamos o turismo do futuro, onde menos é mais. O Salema Eco Camp é um espaço carbono-neutro e zero waste, onde a ecologia e a sustentabilidade estão no centro de tudo o que fazemos. Só o conseguimos com a sua ajuda: separe o lixo, faça compostagem, poupe água e energia.</p>
+    <a href="#reservar" data-abrir-ser>Como trabalhamos a sustentabilidade</a>
   </section>
+  <div class="card reserva-card">
+    <img class="secphoto" src="imagens/glamping-drone.jpg" alt="Tendas de glamping do Salema Eco Camp, entre os pinheiros" loading="lazy">
+    <span class="eyebrow">Alojamento</span>
+    <h2>Gostou? Volte a Salema.</h2>
+    <p>Reserve a próxima estadia diretamente connosco, ao melhor preço, ou peça para prolongar a estadia atual.</p>
+    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="#reservar">Reservar alojamento</a></div>
+    <p style="margin-top:.75rem">Ou fique o inverno connosco: <a href="https://www.salemaecocamp.com/estadas-de-longa-duracao/" target="_blank" rel="noopener">condições especiais para estadias de um mês ou mais</a>.</p>
+  </div>
   <a class="card el-teaser" href="#ecoliving">
     <img class="secphoto" src="imagens/ecoliving-tinyhouse.jpg" alt="" loading="lazy">
     <span class="eyebrow">Eco Living</span>
     <b>Your own home in the park, by the ocean</b>
     <p class="lead" style="font-size:.9rem">Your tiny house or a new timber mobile home, on a spacious plot inside Salema Eco Camp.</p>
   </a>
-  <div class="card insta">
-    <div><b>Siga-nos no Instagram</b><p class="lead" style="font-size:.9rem">@salemaecocamp: o vale, a praia e a vida no parque.</p></div>
-    <a class="btn" style="text-decoration:none" id="insta-link" href="https://www.instagram.com/salemaecocamp" target="_blank" rel="noopener">Seguir</a>
-  </div>
   <div class="card">
     <div class="insta"><div><b>As playlists do parque</b><p class="lead" style="font-size:.9rem">17 bandas sonoras do vale, para cada momento do dia, no Spotify.</p></div>
     <a class="btn" style="text-decoration:none" href="https://open.spotify.com/user/31cw4nh7oafbicmv24yopk5rwowm/playlists" target="_blank" rel="noopener">Ver todas</a></div>
@@ -103,18 +108,14 @@ if(l!=="pt"&&!localStorage.getItem("i18n-"+l)){document.documentElement.classNam
       <a class="btn ghost" style="text-decoration:none;margin:4px 4px 0 0" href="https://open.spotify.com/playlist/2CXVYJKRAMu623mb556EYp" target="_blank" rel="noopener" translate="no">Tá de chuva 🌦️</a>
     </div></details>
   </div>
-  <div class="card reserva-card">
-    <img class="secphoto" src="imagens/glamping-drone.jpg" alt="Tendas de glamping do Salema Eco Camp, entre os pinheiros" loading="lazy">
-    <span class="eyebrow">Alojamento</span>
-    <h2>Gostou? Volte a Salema.</h2>
-    <p>Reserve a próxima estadia diretamente connosco, ao melhor preço, ou peça para prolongar a estadia atual.</p>
-    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="#reservar">Reservar alojamento</a></div>
-    <p style="margin-top:.75rem">Ou fique o inverno connosco: <a href="https://www.salemaecocamp.com/estadas-de-longa-duracao/" target="_blank" rel="noopener">condições especiais para estadias de um mês ou mais</a>.</p>
+  <div class="card insta">
+    <div><b>Siga-nos no Instagram</b><p class="lead" style="font-size:.9rem">@salemaecocamp: o vale, a praia e a vida no parque.</p></div>
+    <a class="btn" style="text-decoration:none" id="insta-link" href="https://www.instagram.com/salemaecocamp" target="_blank" rel="noopener">Seguir</a>
   </div>
-  <div class="card insta shuttle-mini">
-    <img class="van-mini" src="imagens/shuttle-van.svg" alt="" width="72" height="44">
-    <div><b>Shuttle grátis para a praia</b><p class="lead" style="font-size:.9rem">10:00 · 12:00 · 15:00 · 17:00, ida e volta. Reserve na receção.</p></div>
-    <button class="btn" type="button" data-open="atividades:shuttle">Reservar</button>
+  <div class="card push-card" id="push-card" hidden>
+    <div class="push-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+    <div class="push-txt"><b id="push-titulo">Receber as novidades no telemóvel</b><p class="lead" id="push-msg" style="font-size:.88rem">Avisos do parque, eventos e a nova ementa, assim que saem.</p></div>
+    <button class="btn" type="button" id="push-btn">Ativar</button>
   </div>
 </div>
 
@@ -458,8 +459,8 @@ document.querySelectorAll("[data-fim]").forEach(function(c){ if(new Date()>=new 
 
 <script src="config.js?v=120"></script>
 <script src="conteudo.js?v=130"></script>
-<script src="app.js?v=130"></script>
-<script src="meteo.js?v=120"></script>
+<script src="app.js?v=131"></script>
+<script src="meteo.js?v=131"></script>
 <script src="i18n.js?v=127"></script>
 <template id="tpl-sust">
   <div class="card sust">
