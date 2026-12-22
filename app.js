@@ -486,10 +486,10 @@ function openPedidoReserva(){
   openSheet();
 }
 document.querySelectorAll("[data-pedido-reserva]").forEach(b=>b.addEventListener("click",openPedidoReserva));
-document.querySelectorAll("[data-reserva-link]").forEach(b=>b.addEventListener("click",()=>estat("pedido","Reserva online (Cloudbeds)")));
+document.querySelectorAll("[data-reserva-link]").forEach(b=>b.addEventListener("click",()=>estat("pedido","Reserva online (Witbooking)")));
 /* motor de reservas na língua do hóspede */
-function linguaReservas(){ const l={en:"en",de:"de",es:"es",nl:"en"}[window.I18N_LANG]||"pt-br";
-  document.querySelectorAll("[data-reserva-link]").forEach(a=>{ a.href=a.href.replace(/cloudbeds\.com\/[a-z-]+\/reservation/,"cloudbeds.com/"+l+"/reservation"); }); }
+function linguaReservas(){ const l=["en","de","es","nl"].includes(window.I18N_LANG)?window.I18N_LANG:"pt";
+  document.querySelectorAll("[data-reserva-link]").forEach(a=>{ a.href="https://bookings.salemaecocamp.com/"+l+"/property/salemaecocamp"; }); }
 linguaReservas(); document.addEventListener("lingua",linguaReservas);
 
 /* ---------- vales-presente ---------- */
