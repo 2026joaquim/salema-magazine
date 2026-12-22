@@ -215,7 +215,7 @@ window.SHUTTLE_HORAS=["10:00","12:00","15:00","17:00"];
    "fim" (opcional): data e hora exatas em que deixa de aparecer, em hora de Portugal
    (no inverno escreve-se com Z no fim, ex.: "2026-11-11T19:00:00Z"; no verão, +01:00). */
 window.AVISOS=[
-  {data:"2026-12-13", ate:"2027-01-04", tipo:"laranja", setor:"Horário da loja e da receção", icone:"🕔", quando:"Fecham às 17:00, até 4 de janeiro", texto:"De 13 de dezembro a 4 de janeiro, a loja e a receção encerram às 17h00."},
+  {data:"2026-12-13", ate:"2027-01-04", tipo:"laranja", setor:"Horário da loja e da receção", icone:"🕔", quando:"Fecham às 17:00", texto:"A loja e a receção encerram às 17h00. Depois dessa hora, ligue para o serviço noturno: +351 926 636 033."},
   {data:"2026-12-13", ate:"2026-12-26", tipo:"laranja", setor:"Sem pão fresco no Natal", icone:"🥖", quando:"25 e 26 de dezembro", texto:"Nos dias 25 e 26 de dezembro não haverá pão fresco disponível."},
   {data:"2026-12-22", ate:"2027-01-02", tipo:"laranja", setor:"Sem pão fresco no Ano Novo", icone:"🥖", quando:"1 e 2 de janeiro", texto:"Nos dias 1 e 2 de janeiro também não haverá pão fresco disponível."},
   {data:"2026-12-21", ate:"2027-02-28", tipo:"laranja", setor:"Balneário 3 encerrado", icone:"🚿", quando:"Até 28/02 · os outros estão abertos", texto:"De 21 de dezembro a 28 de fevereiro, o Balneário 3 está encerrado. Os restantes balneários continuam abertos, e as máquinas de lavar e secar roupa funcionam normalmente."},
