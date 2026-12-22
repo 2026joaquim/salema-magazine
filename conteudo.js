@@ -148,7 +148,7 @@ window.EVENTOS=[
    contacto:{texto:"Chá Alkarub: alkarub.pt", url:"https://alkarub.pt"}},
   /* ---- Dezembro 2026 ---- */
   {datas:["2026-12-04","2026-12-11","2026-12-18","2026-12-23"], hora:"10:30–12:30", tipo:"Workshop",
-   titulo:"Workshop de pintura criativa em azulejo", banner:"banner-azulejo.jpg",
+   titulo:"Workshop de pintura criativa em azulejo", banner:"banner-azulejo.jpg", cartaz:"evento-azulejo-dezembro.jpg",
    descricao:"Técnica de pintura a frio. Aberto a todos, sem experiência: um momento de convívio em que cada um cria uma peça única num azulejo artesanal, seguindo a sua inspiração. Todos os materiais incluídos. Dias 4, 11, 18 e 23 de dezembro.",
    preco:"18 € por pessoa · crianças até 11 anos 8 €",
    contacto:{texto:"Reservar por WhatsApp (Massimo)", wa:"+39 345 246 0842"}},
