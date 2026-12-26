@@ -1338,6 +1338,21 @@ window.REGIAO_INTRO = [
   "O geógrafo grego Estrabão, citando Artemidoro, conta que ninguém podia passar ali a noite, porque à noite o lugar pertencia aos deuses. Aqui contamos as histórias desta terra onde os deuses dormiam: a natureza, as pedras, o mar, a história e as pessoas."
 ];
 window.REGIAO = [
+  {id:"pernoita", eyebrow:"Natureza · Respeitar o Parque Natural", titulo:"Visite o nosso Parque Natural. Durma nos locais certos.",
+   link:{texto:"Ler a lei no Diário da República", url:"https://diariodarepublica.pt/dr/detalhe/lei/66-2021-170083315"},
+   fotos:[["regiao-pernoita.jpg","Autocaravanas e carrinhas concentradas junto à praia."]],
+   resumo:"No Parque Natural do Sudoeste Alentejano e Costa Vicentina, acampar ou pernoitar fora dos locais autorizados é proibido por lei. É uma infração ambiental, e as multas vão muito além do preço de uma noite num parque de campismo.",
+   texto:[
+     "Todos os anos recebemos pessoas de muitos países que vêm à procura do mesmo que nós amamos: falésias, praias quase intactas, trilhos, silêncio. São muito bem-vindas.",
+     "Mas ficamos estupefactos com a quantidade de pessoas que ainda viaja até aqui para praticar campismo ilegal, numa das zonas costeiras mais preciosas da Europa. É inadmissível. Esta é uma área protegida, integrada na Rede Natura 2000, a rede europeia de conservação da natureza. Merece ser respeitada.",
+     "O que diz a lei sobre autocaravanas e carrinhas adaptadas: o Código da Estrada proíbe pernoitar em áreas protegidas, na Rede Natura 2000 e na orla costeira, salvo nos locais autorizados. A multa vai de 120 a 600 euros.",
+     "E sobre tendas e campismo selvagem: acampar fora dos locais próprios numa área protegida é uma contraordenação ambiental. Para particulares, a multa começa nos 200 euros e pode chegar aos 4000 euros.",
+     "Em todo o concelho de Vila do Bispo, o regulamento municipal só permite pernoitar em autocaravana nos parques de campismo e nas áreas de serviço para autocaravanas. E a GNR fiscaliza: só entre 20 e 31 de agosto de 2020, numa operação na costa de Setúbal, Beja e Faro, detetou 612 infrações.",
+     "«É só uma noite.» Uma noite, uma carrinha, uma tenda: parece pouco. Multiplicado por centenas de pessoas, deixa lixo e dejetos junto às praias, vegetação pisada nas dunas e falésias, e animais perturbados nos locais onde se abrigam e nidificam. A natureza que nos traz aqui é a primeira a pagar.",
+     "Há alternativas legais: o concelho de Vila do Bispo tem 2 parques de campismo, entre eles o Salema Eco Camp, e 2 áreas de serviço para autocaravanas. Aí dorme descansado, sem receio de que lhe batam à porta a meio da noite.",
+     "Venha. Caminhe, mergulhe, faça surf, veja o pôr do sol na falésia. Depois, passe a noite num local oficial. E se encontrar alguém que não conhece as regras, explique-lhe com simpatia. Visite o nosso Parque Natural. Respeite-o. Durma nos locais certos.",
+     "Fontes: Lei n.º 66/2021 (Código da Estrada, art. 50.º-A); Decreto-Lei n.º 142/2008, art. 43.º; Lei n.º 50/2006, art. 22.º; Regulamento municipal de Vila do Bispo, Edital n.º 1667/2025; comunicado da GNR de setembro de 2020."
+   ]},
   {id:"alquerque", eyebrow:"Jogo · Herança do Sul", titulo:"Alquerque: o jogo ancestral do Sul, de um lado e do outro do mar",
    link:{texto:"Jogar Alquerque agora", url:"alquerque.html"},
    fotos:[["regiao-alquerque.jpg","Um tabuleiro de alquerque gravado numa pedra antiga. Repare nas linhas e nas diagonais riscadas no granito."]],
