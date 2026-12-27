@@ -209,12 +209,16 @@ window.EVENTOS=[
 /* Horários do shuttle grátis para a Praia da Salema (ex.: ["10:00","12:00"]).
    Vazio: o hóspede escreve a hora que prefere. */
 window.SHUTTLE_HORAS=["10:00","12:00","15:00","17:00"];
+/* Carrinha avariada (27/12/2026): true tira a reserva do shuttle e do transfer para as praias e mostra o aviso.
+   Quando a carrinha voltar, basta escrever false. */
+window.SHUTTLE_SUSPENSO=true;
 /* Avisos fixos (além dos da folha do Google). "icone" e "quando" (opcionais): o
    desenho e a linha com o essencial (dias ou horas), visíveis sem abrir o aviso.
    "ate": último dia em que aparece.
    "fim" (opcional): data e hora exatas em que deixa de aparecer, em hora de Portugal
    (no inverno escreve-se com Z no fim, ex.: "2026-11-11T19:00:00Z"; no verão, +01:00). */
 window.AVISOS=[
+  ...(window.SHUTTLE_SUSPENSO?[{data:"2026-12-27", tipo:"alerta", setor:"Shuttle e transfers suspensos", texto:"A nossa carrinha está avariada. Por agora, não há shuttle para a Praia da Salema nem transfers para outras praias. A Praia da Salema fica a cerca de 1,2 km do parque, a pé. Avisamos aqui assim que a carrinha voltar."}]:[]),
   {data:"2026-12-13", ate:"2027-01-04", tipo:"laranja", setor:"Horário da loja e da receção", icone:"🕔", quando:"Fecham às 17:00", texto:"A loja e a receção encerram às 17h00. Depois dessa hora, ligue para o serviço noturno: +351 926 636 033."},
   {data:"2026-12-13", ate:"2026-12-26", tipo:"laranja", setor:"Sem pão fresco no Natal", icone:"🥖", quando:"25 e 26 de dezembro", texto:"Nos dias 25 e 26 de dezembro não haverá pão fresco disponível."},
   {data:"2026-12-22", ate:"2027-01-02", tipo:"laranja", setor:"Sem pão fresco no Ano Novo", icone:"🥖", quando:"1 e 2 de janeiro", texto:"Nos dias 1 e 2 de janeiro também não haverá pão fresco disponível."},
@@ -325,13 +329,13 @@ window.CATALOG=[
      campos:["quantidade","envio","notas"], loja:true},
     {id:"outro", nome:"Outro produto da loja", desc:"Viu algo na loja? Peça aqui", campos:["pedido","quantidade","envio"], loja:true}
    ]},
-  {id:"atividades", nome:"Eco-atividades", cor:"--c-ativ", foto:"ativ-quiosque.jpg", email:"atividades@salemaecocamp.com", whatsapp:"+351 961 956 143", curto:"Surf, bicicletas, transfers e tours",
+  {id:"atividades", nome:"Eco-atividades", cor:"--c-ativ", foto:"ativ-quiosque.jpg", email:"atividades@salemaecocamp.com", whatsapp:"+351 961 956 143", curto:window.SHUTTLE_SUSPENSO?"Surf, bicicletas e tours":"Surf, bicicletas, transfers e tours",
    intro:"Aluguer de material e passeios na costa, no Quiosque de Atividades. Os preços e horários dos tours são confirmados pela equipa.",
    itens:[
     {id:"prancha", nome:"Prancha de surf", desc:"1 dia 20 € · 2 dias 30 € · 3 dias 40 € · dia extra 10 € · com fato", campos:["periodo","quantidade"]},
     {id:"fato", nome:"Fato de surf", desc:"1 dia 10 € · 2 dias 18 € · 3 dias 24 €", campos:["periodo","quantidade","tamanho"]},
-    {id:"shuttle", nome:"Shuttle grátis para a Praia da Salema", desc:"Grátis · 10:00, 12:00, 15:00 e 17:00, ida e volta · reserva na receção", destino:"rececao", anulavel:true, campos:["data","hora","pessoas","notas"]},
-    {id:"transfer", nome:"Transfer para as praias", desc:"Ida e volta", anulavel:true, campos:["data","hora","pessoas","destino"]},
+    {id:"shuttle", nome:"Shuttle grátis para a Praia da Salema", desc:window.SHUTTLE_SUSPENSO?"Suspenso por agora: a carrinha está avariada.":"Grátis · 10:00, 12:00, 15:00 e 17:00, ida e volta · reserva na receção", oculto:!!window.SHUTTLE_SUSPENSO, destino:"rececao", anulavel:true, campos:["data","hora","pessoas","notas"]},
+    {id:"transfer", nome:"Transfer para as praias", desc:window.SHUTTLE_SUSPENSO?"Suspenso por agora: a carrinha está avariada.":"Ida e volta", oculto:!!window.SHUTTLE_SUSPENSO, anulavel:true, campos:["data","hora","pessoas","destino"]},
     {id:"bicicleta", nome:"Bicicleta", desc:"1 h 6 € · meio dia 10 € · 1 dia 18 €", campos:["periodo","quantidade"]},
     {id:"ebike", nome:"Bicicleta elétrica", desc:"Meio dia 15 € · 1 dia 22 €", campos:["periodo","quantidade"]},
     {id:"tour", nome:"Passeios, tours e aulas de surf", desc:"Golfinhos, grutas, kayak, surf, jipe, aves e mais · veja o preçário", campos:["tipo","data","pessoas","notas"], tipoLabel:"Que atividade?", tipoOpts:OUTDOOR.flatMap(([e,,l])=>l.map(a=>a[0]+" · "+e+" · "+a[1]))}
@@ -1288,6 +1292,8 @@ window.MENU_NAZARI = "RESTAURANTE NAZARI — cozinha mediterrânica com produtos
 
 /* Galerias de fotos de cada secção */
 /* Pão e pastelaria da Eco Store: [padaria, hora de chegada, [[produto, preço]], folheto] */
+/* Dias em que cada padaria não trabalha (0 = domingo … 6 = sábado): não se pode encomendar para esses dias. */
+window.PADARIA_FECHA={"Padaria Budens":{dias:[0], curto:"Não trabalha ao domingo.", nota:"A Padaria Budens não trabalha ao domingo. Para domingo, escolha entre os produtos da Pão Nicolay."}};
 window.PADARIAS = [
   ["Pão Nicolay", "entre as 08h00 e as 08h15", [
     ["Bola de cereais", 0.85], ["Papo-seco", 0.35], ["Meia baguete", 1.10], ["Pão branco pequeno · 400 g", 1.80],

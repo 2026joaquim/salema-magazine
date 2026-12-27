@@ -107,7 +107,7 @@ function extraFor(id){
     el("details",{class:"poi"}, el("summary",{text:"Pão e pastelaria: produtos e preços"}),
       el("div",{style:"margin-top:8px;display:flex;flex-direction:column;gap:12px"},
         ...PADARIAS.map(([nome,hora,lista,folheto])=>el("div",{style:"display:flex;flex-direction:column;gap:6px"},
-          el("b",{text:nome}), el("small",{class:"lead",text:"Chega "+hora+"."}),
+          el("b",{text:nome}), el("small",{class:"lead",text:"Chega "+hora+"."}), (window.PADARIA_FECHA||{})[nome]?el("small",{class:"lead",text:PADARIA_FECHA[nome].curto}):null,
           table(lista.map(([p,v])=>[p,eur(v)])))),
         el("p",{class:"note",text:PAO_NOTA}))));
   if(id==="atividades") return ativExtra();
@@ -284,8 +284,9 @@ const FIELD = {
   periodo:()=>el("div",{class:"pair"}, fld("f-de","Desde","date",{required:""}), fld("f-ate","Até","date")),
   paes:   ()=>el("div",{style:"display:flex;flex-direction:column;gap:12px"},
             el("p",{class:"note",text:PAO_NOTA}),
-            ...PADARIAS.map(([nome,hora,lista],pi)=>el("div",{style:"display:flex;flex-direction:column;gap:6px"},
+            ...PADARIAS.map(([nome,hora,lista],pi)=>el("div",{"data-padaria":nome,style:"display:flex;flex-direction:column;gap:6px"},
               el("b",{text:nome+" · chega "+hora}),
+              (window.PADARIA_FECHA||{})[nome] ? el("p",{class:"note",hidden:"","data-fechada":"",text:PADARIA_FECHA[nome].nota}) : null,
               ...lista.map(([p,v],i)=>el("div",{style:"display:grid;grid-template-columns:1fr auto 72px;gap:10px;align-items:center"},
                 el("label",{for:"pao-"+pi+"-"+i,text:p}), el("small",{class:"lead",text:eur(v)}),
                 el("input",{id:"pao-"+pi+"-"+i,type:"number",min:"0",max:"50",value:"0",inputmode:"numeric","data-pao":pi+"-"+i,style:"background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px;width:100%"})))))),
@@ -348,7 +349,12 @@ function openForm(sid,iid){
     el("div",{class:"actions"}, cancelBtn(), el("button",{class:"btn",type:"submit",text:"Preparar mensagem"}))].filter(Boolean));
   const today=new Date().toISOString().slice(0,10);
   f.querySelectorAll('input[type="date"]').forEach(i=>{ if(iid!=="perdidos") i.min=today; });
-  if(it.campos.includes("paes")){ const d=new Date(); d.setDate(d.getDate()+1); const t=d.toISOString().slice(0,10); const di=f.querySelector("#f-data"); di.value=t; di.min=t; f.querySelector('label[for="f-data"]').textContent="Para o dia"; }
+  if(it.campos.includes("paes")){ const d=new Date(); d.setDate(d.getDate()+1); const t=d.toISOString().slice(0,10); const di=f.querySelector("#f-data"); di.value=t; di.min=t; f.querySelector('label[for="f-data"]').textContent="Para o dia";
+    /* padaria fechada nesse dia: os produtos ficam a zero e bloqueados */
+    const updPao=()=>{ const [y,m,dd]=di.value.split("-").map(Number); const dia=di.value?new Date(y,m-1,dd).getDay():-1;
+      f.querySelectorAll("[data-padaria]").forEach(b=>{ const x=(window.PADARIA_FECHA||{})[b.dataset.padaria]; if(!x) return; const fechada=x.dias.includes(dia);
+        b.querySelector("[data-fechada]").hidden=!fechada; b.querySelectorAll("[data-pao]").forEach(i=>{ i.disabled=fechada; i.style.opacity=fechada?".4":""; if(fechada) i.value="0"; }); }); };
+    di.addEventListener("input",updPao); di.addEventListener("change",updPao); updPao(); }
   f.onsubmit=e=>{
     e.preventDefault();
     const miss=missingField(f); if(miss){ showMsg("Falta preencher: "+miss+".",false); return; }
@@ -531,6 +537,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-abrir-ser
 document.querySelectorAll("[data-ir]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{ const t=document.getElementById(a.dataset.ir); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); },60)));
 
 /* ---------- shuttle ---------- */
+if(window.SHUTTLE_SUSPENSO) document.querySelectorAll(".shuttle-mini").forEach(c=>{ c.querySelector("p").textContent="Suspenso por agora: a carrinha está avariada."; c.querySelector("button")?.remove(); });
 (function(){ const b=$("#shuttle-horas"); if(!b) return; const hs=window.SHUTTLE_HORAS||[];
   if(hs.length){ b.append(el("div",{class:"eyebrow",text:"Horários"}), el("div",{class:"chips"}, ...hs.map(h=>el("span",{class:"chip",text:h})))); }
 })();
@@ -765,7 +772,8 @@ function contexto(){
   t.push("CAMPISMO (regras a partir de 20 de novembro de 2026): parcelas reservadas (incluindo a zona 2): check-in a partir das 13:00 e check-out até às 12:00; campismo livre: área reservada só para tendas de quem chega a pé ou de bicicleta (caminhantes da Rota Vicentina e do Trilho dos Pescadores, mais distraídos ou que chegam fora de horas), sem reserva, apresentando-se ao balcão; não há campismo livre para caravanas, autocaravanas, carros com tenda ou outras modalidades, que reservam uma parcela; chegada a qualquer hora a partir das 8:00, se houver lugar, e check-out até às 12:00. Cancelamento das parcelas reservadas: as mesmas condições dos alojamentos (política de cancelamento no site). Parcelas reservadas online no site (pequena 15–29 m², média 30–49 m², grande 50–59 m², XL 60–80 m²): ao reservar paga-se um depósito, só para garantir o lugar, descontado no check-in (o valor aparece no motor de reservas ao escolher as datas; não indicar valores); paga-se o preço diário da tabela (preço da parcela por noite, a partir de dezembro de 2026; pessoas, equipamento e eletricidade pagam-se à parte: época baixa, de 1 de outubro a 30 de junho: pequena 10 €, média 12,50 €, grande 16 €, XL 18 €; época média/alta, julho e setembro: pequena 12,50 €, média 15 €, grande 20 €, XL 25 €; época alta, agosto: pequena 14 €, média 22 €, grande 24 €, XL 30 €; nas parcelas estão incluídos todos os veículos que caibam dentro da parcela (carro, mota, atrelado); um carro que não caiba paga como carro extra; o cartão ACSI só vale nas parcelas pequenas, médias e grandes; extras por noite (baixa / média / alta): adulto 6,30 / 7,90 / 8,60 €, criança dos 6 aos 11 anos 4,00 / 4,80 / 5,50 €, cão 3,70 / 4,20 / 4,70 €, carro extra 5,50 / 6,80 / 8,20 €, eletricidade 6,30 €; o campismo livre tem a sua própria tabela, por tipo de tenda ou veículo; para um valor completo, indicar a calculadora do Magazine); mínimo de 2 noites; a receção atribui a parcela dentro do tipo reservado. A zona 2 é só para quem tem reserva (sem reserva não se acampa nem estaciona na zona 2). O campismo livre continua numa vasta área, sem reserva, por ordem de chegada e sem garantia de lugar, sem estadia mínima. Idades: até aos 5 anos não pagam; dos 6 aos 11 anos pagam como criança; a partir dos 12 anos como adulto; a taxa de resíduos (0,30 € por pessoa e noite) aplica-se a partir dos 6 anos. Descontos: cartões ACSI, ADAC CampCard e Camping Key Europe (23 € por noite em época baixa, não acumulável); cartões Siesta Camper e Mundo Campista 10%, exceto eletricidade; famílias com 3 crianças até aos 11 anos 10%; ciclistas com tenda 10%. Os descontos não são acumuláveis entre si. Estadas de 30 noites ou mais no campismo, de 1 de outubro a 31 de maio: condições especiais, falar com reservas@salemaecocamp.com.");
   if(window.METEO_RESUMO) t.push(window.METEO_RESUMO);
   t.push("PRAIAS: a lista do Magazine vai da Arrifana e Bordeira (Carrapateira) até à Meia Praia (Lagos, ideal para kitesurf). Câmaras ao vivo MEO Beachcam: Praia da Luz, Meia Praia, Sagres (Martinhal), Cordoama, Amado, Arrifana. BANDEIRA AZUL 2026 (praias perto): Salema, Burgau, Zavial, Ingrina, Martinhal, Tonel, Cordoama, Castelejo, Praia da Luz e Arrifana. Boca do Rio, Beliche e Amado não têm Bandeira Azul em 2026.");
-  t.push("SHUTTLE GRÁTIS para a Praia da Salema, para hóspedes. Reserva-se na receção por WhatsApp (+351 926 636 033), no Magazine na página inicial ou em Reservar › Eco-atividades."+((window.SHUTTLE_HORAS||[]).length?" Horários (ida e volta): "+SHUTTLE_HORAS.join(", ")+".":" Os horários dá-os a receção."));
+  if(window.SHUTTLE_SUSPENSO) t.push("SHUTTLE para a Praia da Salema e TRANSFER para as outras praias: SUSPENSOS por agora, porque a carrinha está avariada. Não há data prevista e não se aceitam reservas. A praia fica a cerca de 1,2 km do parque, a pé. O regresso será anunciado nos avisos do Magazine.");
+  else t.push("SHUTTLE GRÁTIS para a Praia da Salema, para hóspedes. Reserva-se na receção por WhatsApp (+351 926 636 033), no Magazine na página inicial ou em Reservar › Eco-atividades."+((window.SHUTTLE_HORAS||[]).length?" Horários (ida e volta): "+SHUTTLE_HORAS.join(", ")+".":" Os horários dá-os a receção."));
   t.push("SALEMA BASE CAMP: caminhar o Trilho dos Pescadores (5 etapas, 77,5 km, Carrapateira a Lagos) dormindo sempre no parque; os transfers para as etapas só começam em 2027 e a data será anunciada no site. Serão só para quem vem no pacote Base Camp: pelo menos 5 noites nos nossos alojamentos, todas as etapas e grupos a partir de 5 pessoas. Não há transfers avulsos, nem para uma só etapa ou uma só noite. Até lá, pode caminhar a partir do parque: a etapa 3 termina à nossa porta e a etapa 4 começa aqui. Informações: reservas@salemaecocamp.com ou +351 282 695 201.");
   t.push("ALOJAMENTO: reservas online em "+document.querySelector("[data-reserva-link]")?.href+" ou pedido de reserva/prolongar estadia no Magazine (separador Reservar), que vai para a receção e para reservas@salemaecocamp.com. Tipos: glamping (tendas Inländ, yurt, tipi, safari, dome), Eco Lodge, mobile homes T2/T3, apartamentos e estúdios, e campismo. Algumas tendas fecham de novembro a março. VALES-PRESENTE: estadias, massagens, jantares no Nazari e atividades; pedido de informação em Parque › Vales-presente. AVALIAÇÕES: Google e park4night, em Parque.");
   t.push("SUSTENTABILIDADE (dados de 2025, coordenados pela Ângela Ferreira, equipa SER): parque carbono-neutro; pegada 272,5 t CO2e (todos os âmbitos), 2,75 kg CO2e por hóspede e noite; compensadas 286 t (13 t na conservação das Árvores Gigantes de Lousada, Portugal; 273 t em reflorestação de terras degradadas em Cerro Largo e Treinta y Tres, Uruguai). Green Key desde 2021, renovado todos os anos (último 2026). Eletricidade: 434.903 kWh, 21,5% (93.695 kWh) de painéis solares próprios. Água: cerca de 80% tratada na ETAR e reutilizada a 100% na rega. Resíduos 2025: 155,5 t, 40% reciclados (plástico e metal 20,4%, papel e cartão 13,5%, bio 3,25%, vidro 2,9%; indiferenciado 59,94%). Previsão 2026: 120,9 t, 49,9% reciclados (plástico e metal 30,5%, papel e cartão 13,1%, bio 3,5%, vidro 2,9%). Compostagem: 30 m3 de biorresíduos deram ~15 m3 de composto. Biodiversidade: 20 espécies de aves residentes + 35 que passam, 11 orquídeas nativas (Ophrys, Serapias, Anacamptis), 32 borboletas diurnas, 131 borboletas noturnas (+800 registos). Pegada de carbono por prato no Nazari.");
@@ -784,7 +792,7 @@ function contexto(){
   t.push("\nATIVIDADES COM PARCEIROS (preço adulto / criança / duração):");
   OUTDOOR.forEach(([e,sub,l])=>{ t.push(e+" ("+sub+"):"); l.forEach(a=>t.push("- "+a[0]+": "+a[1]+(a[2]?" / criança "+a[2]:"")+(a[3]?" / "+a[3]:"")+(a[4]?". "+a[4]:""))); });
   t.push("\nPÃO E PASTELARIA DA ECO STORE ("+PAO_NOTA+"):");
-  PADARIAS.forEach(([n,h,l])=>t.push(n+" (chega "+h+"): "+l.map(([p,v])=>p+" "+eur(v)).join("; ")));
+  PADARIAS.forEach(([n,h,l])=>t.push(n+" (chega "+h+((window.PADARIA_FECHA||{})[n]?"; "+PADARIA_FECHA[n].curto:"")+"): "+l.map(([p,v])=>p+" "+eur(v)).join("; ")));
   t.push("\nMENU DO RESTAURANTE NAZARI:\n"+(window.MENU_NAZARI||""));
   t.push("\nTRILHO DOS PESCADORES (o parque é Base Camp; os transfers para as etapas só começam em 2027):");
   STAGES.forEach((s,i)=>t.push("Etapa "+(i+1)+": "+s[0]+", "+s[1]+", "+LVL[s[2]]));
