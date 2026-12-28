@@ -147,8 +147,8 @@ function zeroWaste(){
   const h=new Date().getHours(), tarde=h>=15&&h<18;
   box.append(el("div",{class:"zw-bloco"+(tarde?" zw-agora":"")},
     el("h3",{text:tarde?"Agora: pão e bolos ao preço de compra":"Pão e bolos zero waste"}),
-    el("p",{text:Z.textoPao}),
-    el("button",{class:"btn small",type:"button",style:"align-self:flex-start",onclick:()=>openForm("store","pao"),text:"Reservar o pão para amanhã"})));
+    el("p",{text:paoFechou()&&Z.textoPaoFechado?Z.textoPaoFechado:Z.textoPao}),
+    el("button",{class:"btn small",type:"button",style:"align-self:flex-start",onclick:()=>openForm("store","pao"),text:paoFechou()?"Encomendar pão":"Reservar o pão para amanhã"})));
   /* 2. validade curta */
   const lista=(Z.validade||[]).map(p=>({...p,dias:diasAte(p.data)})).filter(p=>p.dias>=0&&p.dias<=14).sort((a,b)=>a.dias-b.dias);
   if(lista.length) box.append(el("div",{class:"zw-bloco"},
@@ -330,6 +330,15 @@ function destinosFor(s, it, assunto, texto){
   return out;
 }
 
+/* pão: a partir da hora limite já não se encomenda para o dia seguinte (hora de Portugal) */
+function paoAgora(){ const p={}; new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value;}); return {dia:p.year+"-"+p.month+"-"+p.day, hora:p.hour+":"+p.minute}; }
+function paoFechou(){ return paoAgora().hora>=(window.PAO_LIMITE||"16:30"); }
+function paoSoma(d,n){ const x=new Date(d+"T12:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); }
+function paoMin(){ return paoSoma(paoAgora().dia,paoFechou()?2:1); }
+function paoSemDia(d){ return (window.PAO_SEM_DIAS||[]).includes(d); }
+function paoPrimeiro(){ let d=paoMin(); while(paoSemDia(d)) d=paoSoma(d,1); return d; }
+function paoErro(d){ if(!d) return ""; if(paoSemDia(d)) return "Neste dia não há pão fresco. Escolha outro dia."; if(d<paoMin()) return paoFechou()&&d===paoSoma(paoAgora().dia,1)?"As encomendas para amanhã fecharam às 16h30. Escolha outro dia.":"Escolha um dia a partir de amanhã."; return ""; }
+
 function openForm(sid,iid){
   const s=sec(sid), it=s.itens.find(i=>i.id===iid);
   const f=$("#req-form"); f.replaceChildren();
@@ -349,11 +358,13 @@ function openForm(sid,iid){
     el("div",{class:"actions"}, cancelBtn(), el("button",{class:"btn",type:"submit",text:"Preparar mensagem"}))].filter(Boolean));
   const today=new Date().toISOString().slice(0,10);
   f.querySelectorAll('input[type="date"]').forEach(i=>{ if(iid!=="perdidos") i.min=today; });
-  if(it.campos.includes("paes")){ const d=new Date(); d.setDate(d.getDate()+1); const t=d.toISOString().slice(0,10); const di=f.querySelector("#f-data"); di.value=t; di.min=t; f.querySelector('label[for="f-data"]').textContent="Para o dia";
+  if(it.campos.includes("paes")){ const di=f.querySelector("#f-data"); di.value=paoPrimeiro(); di.min=paoMin();
+    const avisoPao=el("p",{class:"note",id:"f-pao-aviso",hidden:""}); di.closest(".field,div").append(avisoPao); f.querySelector('label[for="f-data"]').textContent="Para o dia";
     /* padaria fechada nesse dia: os produtos ficam a zero e bloqueados */
-    const updPao=()=>{ const [y,m,dd]=di.value.split("-").map(Number); const dia=di.value?new Date(y,m-1,dd).getDay():-1;
-      f.querySelectorAll("[data-padaria]").forEach(b=>{ const x=(window.PADARIA_FECHA||{})[b.dataset.padaria]; if(!x) return; const fechada=x.dias.includes(dia);
-        b.querySelector("[data-fechada]").hidden=!fechada; b.querySelectorAll("[data-pao]").forEach(i=>{ i.disabled=fechada; i.style.opacity=fechada?".4":""; if(fechada) i.value="0"; }); }); };
+    const updPao=()=>{ const erro=paoErro(di.value); avisoPao.hidden=!erro&&!paoFechou(); avisoPao.textContent=erro||"As encomendas para amanhã fecharam às 16h30. Pode encomendar para os dias seguintes.";
+      const [y,m,dd]=di.value.split("-").map(Number); const dia=di.value?new Date(y,m-1,dd).getDay():-1;
+      f.querySelectorAll("[data-padaria]").forEach(b=>{ const x=(window.PADARIA_FECHA||{})[b.dataset.padaria]; const folga=!!x&&x.dias.includes(dia); const fechada=folga||!!erro;
+        if(x) b.querySelector("[data-fechada]").hidden=!folga; b.querySelectorAll("[data-pao]").forEach(i=>{ i.disabled=fechada; i.style.opacity=fechada?".4":""; if(fechada) i.value="0"; }); }); };
     di.addEventListener("input",updPao); di.addEventListener("change",updPao); updPao(); }
   f.onsubmit=e=>{
     e.preventDefault();
@@ -362,6 +373,7 @@ function openForm(sid,iid){
     f.querySelectorAll("input,select,textarea").forEach(i=>{ if(i.closest("[hidden]")) return; let v=i.value.trim(); if(i.type==="date"&&v) v=v.split("-").reverse().join("/"); if(v && LABELS[i.id]) linhas.push((i.id==="f-local" ? (f.querySelector("#f-entrega").value.includes("zona")?"Zona do campismo":"Alojamento") : LABELS[i.id])+": "+v); });
     const paes=[...f.querySelectorAll("[data-pao]")].filter(i=>(parseInt(i.value,10)||0)>0);
     if(it.campos.includes("paes")){
+      const erro=paoErro(f.querySelector("#f-data").value); if(erro){ showMsg(erro,false); return; }
       if(!paes.length){ showMsg("Escolha pelo menos um produto.",false); return; }
       let total=0; linhas.push("", "Encomenda:");
       paes.forEach(i=>{ const [pi,k]=i.dataset.pao.split("-").map(Number); const [nome,,lista]=PADARIAS[pi]; const [p,v]=lista[k]; const q=parseInt(i.value,10); total+=q*v; linhas.push(q+" × "+p+" ("+nome+") · "+eur(q*v)); });

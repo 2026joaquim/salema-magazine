@@ -1303,6 +1303,9 @@ window.PADARIAS = [
     ["Croissant simples · contém leite e ovos", 1.40], ["Pastel de nata", 1.30], ["Pastel de amêndoa", 1.30]], "pao-budens.jpg"]
 ];
 window.PAO_NOTA = "A Eco Store aceita encomendas de pão e pastelaria para o dia seguinte, até às 16h30. Assim garante que os produtos que quer estão disponíveis.";
+/* Hora limite para encomendar pão para o dia seguinte e dias sem pão fresco (AAAA-MM-DD) */
+window.PAO_LIMITE = "16:30";
+window.PAO_SEM_DIAS = ["2027-01-01","2027-01-02"];
 
 window.GALERIAS = {
   restaurante: [["nazari-2.jpg","A esplanada ao anoitecer"],["nazari-9.jpg","A entrada do Nazari"],["nazari-10.jpg","A sala"],["nazari-4.jpg","Sob a buganvília"],["nazari-3.jpg","Pizza no forno a lenha"],["nazari-8.jpg","Poke bowls"],["nazari-7.jpg","Smoothies"],["nazari-5.jpg","A sala à noite"],["nazari-6.jpg","Recanto da esplanada"]],
@@ -1332,6 +1335,7 @@ window.ZERO_WASTE = {
   textoIntro: "Na nossa loja, nada se deita fora. Aqui encontra produtos que, de outra forma, iam para o lixo, com descontos a sério. Poupa o seu bolso e o planeta.",
   textoValidade: "Produtos com a data a terminar dentro de 1 ou 2 semanas. Têm a indicação «consumir de preferência antes de»: esta data indica até quando o produto mantém a melhor qualidade, não é um prazo de segurança. Com a embalagem fechada e bem guardada, continua excelente para consumir, mesmo depois da data. Faltam 2 semanas: −30%. Última semana: −50%.",
   textoPao: "Zero waste também no pão e nos bolos. A partir das 15:00, o pão e os bolos que sobraram da manhã passam a ser vendidos ao preço de compra, até a loja fechar. E para que não sobre nada: reserve hoje o seu pão para amanhã.",
+  textoPaoFechado: "Zero waste também no pão e nos bolos. A partir das 15:00, o pão e os bolos que sobraram da manhã passam a ser vendidos ao preço de compra, até a loja fechar.",
   textoCosmetica: "A indústria cosmética é uma das que mais pesa no planeta: microplásticos e químicos que acabam nos rios e no mar, montanhas de embalagens de plástico, ingredientes de origem duvidosa e animais usados em testes. Os produtos de cosmética da nossa Eco Store são diferentes. São amigos do ambiente, com ingredientes naturais e embalagens que respeitam a terra. São amigos da sociedade, feitos por pequenos produtores e artesãos, muitos deles aqui do Algarve. E são amigos dos animais. Todas as semanas escolhemos um, com 20% de desconto, para o convidar a experimentar."
 };
 
