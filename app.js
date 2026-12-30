@@ -363,7 +363,7 @@ function openForm(sid,iid){
     /* padaria fechada nesse dia: os produtos ficam a zero e bloqueados */
     const updPao=()=>{ const erro=paoErro(di.value); avisoPao.hidden=!erro&&!paoFechou(); avisoPao.textContent=erro||"As encomendas para amanhã fecharam às 16h30. Pode encomendar para os dias seguintes.";
       const [y,m,dd]=di.value.split("-").map(Number); const dia=di.value?new Date(y,m-1,dd).getDay():-1;
-      f.querySelectorAll("[data-padaria]").forEach(b=>{ const x=(window.PADARIA_FECHA||{})[b.dataset.padaria]; const folga=!!x&&x.dias.includes(dia); const fechada=folga||!!erro;
+      f.querySelectorAll("[data-padaria]").forEach(b=>{ const x=(window.PADARIA_FECHA||{})[b.dataset.padaria]; const folga=!!x&&(x.dias.includes(dia)||(x.datas||[]).includes(di.value)); const fechada=folga||!!erro;
         if(x) b.querySelector("[data-fechada]").hidden=!folga; b.querySelectorAll("[data-pao]").forEach(i=>{ i.disabled=fechada; i.style.opacity=fechada?".4":""; if(fechada) i.value="0"; }); }); };
     di.addEventListener("input",updPao); di.addEventListener("change",updPao); updPao(); }
   f.onsubmit=e=>{

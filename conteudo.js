@@ -221,7 +221,7 @@ window.AVISOS=[
   ...(window.SHUTTLE_SUSPENSO?[{data:"2026-12-27", tipo:"alerta", setor:"Shuttle e transfers suspensos", texto:"A nossa carrinha está avariada. Por agora, não há shuttle para a Praia da Salema nem transfers para outras praias. A Praia da Salema fica a cerca de 1,2 km do parque, a pé. Avisamos aqui assim que a carrinha voltar."}]:[]),
   {data:"2026-12-13", ate:"2027-01-04", tipo:"laranja", setor:"Horário da loja e da receção", icone:"🕔", quando:"Fecham às 17:00", texto:"A loja e a receção encerram às 17h00. Depois dessa hora, ligue para o serviço noturno: +351 926 636 033."},
   {data:"2026-12-13", ate:"2026-12-26", tipo:"laranja", setor:"Sem pão fresco no Natal", icone:"🥖", quando:"25 e 26 de dezembro", texto:"Nos dias 25 e 26 de dezembro não haverá pão fresco disponível."},
-  {data:"2026-12-22", ate:"2027-01-01", tipo:"laranja", setor:"Sem pão fresco no Ano Novo", icone:"🥖", quando:"1 de janeiro", texto:"No dia 1 de janeiro não haverá pão fresco disponível."},
+  {data:"2026-12-22", ate:"2027-01-02", tipo:"laranja", setor:"Pão fresco no Ano Novo", icone:"🥖", quando:"1 e 2 de janeiro", texto:"No dia 1 de janeiro não haverá pão fresco disponível. No dia 2, só há produtos da Pão Nicolay."},
   {data:"2026-12-21", ate:"2027-02-28", tipo:"laranja", setor:"Balneário 3 encerrado", icone:"🚿", quando:"Até 28/02 · os outros estão abertos", texto:"De 21 de dezembro a 28 de fevereiro, o Balneário 3 está encerrado. Os restantes balneários continuam abertos, e as máquinas de lavar e secar roupa funcionam normalmente."},
   {data:"2026-12-04", ate:"2026-12-22", fim:"2026-12-22T18:00:00Z", tipo:"info", setor:"Natal no Salema", icone:"🎁", quando:"Vouchers · peça até 22/12, às 18:00", texto:"Ofereça tempo: vouchers com preço fixo para uma estadia no Salema, para usar de novembro a março. Válidos 12 meses. Peça até 22/12, às 18h, para receber antes do Natal.", site:"https://www.salemaecocamp.com/ofereca-tempo/", siteTexto:"Ver vouchers"},
   {data:"2026-11-27", tipo:"info", setor:"Questionário académico", icone:"📝", quando:"Anónimo · dê a sua opinião", texto:"Participou ativamente em atividades culturais ou de natureza que beneficiam este lugar? Queremos ouvir a sua opinião. O questionário é anónimo, não pede dados pessoais e todas as respostas são usadas apenas para investigação académica.", site:"https://forms.cloud.microsoft/pages/responsepage.aspx?id=MQkPE_aguUSuhbnxbImtghbXE6yFrzdApl_MVNLFzTJUNVJSOVZHTFAwRzRDNTI1VFZXTVhISUg5Ry4u&origin=lprLink&route=shorturl", siteTexto:"Responder ao questionário"},
@@ -1293,7 +1293,7 @@ window.MENU_NAZARI = "RESTAURANTE NAZARI — cozinha mediterrânica com produtos
 /* Galerias de fotos de cada secção */
 /* Pão e pastelaria da Eco Store: [padaria, hora de chegada, [[produto, preço]], folheto] */
 /* Dias em que cada padaria não trabalha (0 = domingo … 6 = sábado): não se pode encomendar para esses dias. */
-window.PADARIA_FECHA={"Padaria Budens":{dias:[0], curto:"Não trabalha ao domingo.", nota:"A Padaria Budens não trabalha ao domingo. Para domingo, escolha entre os produtos da Pão Nicolay."}};
+window.PADARIA_FECHA={"Padaria Budens":{dias:[0], datas:["2027-01-02"], curto:"Não trabalha ao domingo.", nota:"Neste dia a Padaria Budens não trabalha. Escolha entre os produtos da Pão Nicolay."}};
 window.PADARIAS = [
   ["Pão Nicolay", "entre as 08h00 e as 08h15", [
     ["Bola de cereais", 0.85], ["Papo-seco", 0.35], ["Meia baguete", 1.10], ["Pão branco pequeno · 400 g", 1.80],
