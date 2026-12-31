@@ -95,7 +95,7 @@
       if (modo === "ciclista") { descCiclista += baseGeral * P.ciclistaPct / 100; return; }
       if (modo === "familia") { descFamilia += baseGeral * P.familiaPct / 100; return; }
       if (modo === "cartao10") { descCartao += baseEstada * P.cartao10Pct / 100; return; } // exceto eletricidade
-      if (o.n > 3) {
+      if (o.n >= 3) {
         const p = P.estadaLonga.find(x => dentro(md(d), x.de, x.ate));
         if (p) { const base = p.soExtras ? baseExtras : (p.semEletricidade ? baseEstada : baseGeral); descEstada += base * p.pct / 100; }
       }
@@ -131,11 +131,11 @@
     const semAcsi = aloj === "parcela-xl";
     $("#c-acsi").disabled = semAcsi; if (semAcsi) $("#c-acsi").checked = false;
     const o = {chegada, n, aloj, luz: $("#c-luz").checked, acsi: $("#c-acsi").checked, ...est,
-               familia: !$("#c-acsi").checked && (est.criancas + est.pequenos) >= 3};
+               familia: P.familiaPct > 0 && !$("#c-acsi").checked && (est.criancas + est.pequenos) >= 3};
     /* os descontos não se juntam: conta-se o que fica mais barato ao cliente */
     const opcoes = [calcularCom(o, "estada")];
     if (o.familia) opcoes.push(calcularCom(o, "familia"));
-    if ($("#c-ciclista").checked && !o.acsi) opcoes.push(calcularCom(o, "ciclista"));
+    if ($("#c-ciclista")?.checked && !o.acsi) opcoes.push(calcularCom(o, "ciclista"));
     if ($("#c-cartao10")?.checked && !o.acsi) opcoes.push(calcularCom(o, "cartao10"));
     const r = opcoes.reduce((a, b) => b.total < a.total ? b : a);
     const variosDescontos = opcoes.filter(x => x.total < x.bruto).length > 1;
@@ -146,7 +146,7 @@
     const tb = $("#r-linhas"); tb.replaceChildren();
     const linha = (a, b, cls, nota) => { const tr = document.createElement("tr"); if (cls) tr.className = cls; const t1 = document.createElement("td"); t1.textContent = a; if (nota) { const s = document.createElement("small"); s.textContent = nota; t1.append(s); } const t2 = document.createElement("td"); t2.textContent = b; tr.append(t1, t2); tb.append(tr); };
     r.soma.forEach((v, nome) => linha(nome, eur(v), "", nome.startsWith("Cartão") ? r.noitesAcsi + (r.noitesAcsi === 1 ? " noite" : " noites") : (nome === "Taxa de gestão de resíduos" ? "0,30 € por pessoa e por noite" : "")));
-    if (r.descEstada) linha("Desconto de estada longa", "− " + eur(r.descEstada), "desc", "Só nas pessoas e nos cães, em mais de 3 noites, de novembro a maio");
+    if (r.descEstada) linha("Desconto de estada longa", "− " + eur(r.descEstada), "desc", "Só nas pessoas e nos cães, a partir de 3 noites, de novembro a maio");
     if (r.descFamilia) linha("Desconto de família (10%)", "− " + eur(r.descFamilia), "desc", "3 ou mais crianças até aos 11 anos");
     if (r.descCiclista) linha("Desconto de ciclista (10%)", "− " + eur(r.descCiclista), "desc");
     if (r.descCartao) linha("Desconto Siesta Camper / Mundo Campista (10%)", "− " + eur(r.descCartao), "desc", "Exceto eletricidade");
@@ -162,7 +162,7 @@
     /* pedido */
     const fmt = dt => dt.toLocaleDateString("pt-PT", {day:"2-digit", month:"2-digit", year:"numeric", timeZone:"UTC"});
     const quem = [est.adultos + " adulto(s)", est.criancas ? est.criancas + " criança(s) 6–11" : "", est.pequenos ? est.pequenos + " criança(s) 0–5" : ""].filter(Boolean).join(", ");
-    const extras = [est.carros ? est.carros + " carro(s)" : "", est.motas ? est.motas + " mota(s)" : "", est.atrelados ? est.atrelados + " atrelado(s)" : "", est.caes ? est.caes + " cão/cães" : "", o.luz ? "eletricidade" : "", o.acsi ? "cartão ACSI/ADAC CampCard/CKE" : "", $("#c-cartao10")?.checked ? "cartão Siesta Camper/Mundo Campista" : "", $("#c-ciclista").checked ? "ciclista" : ""].filter(Boolean).join(", ");
+    const extras = [est.carros ? est.carros + " carro(s)" : "", est.motas ? est.motas + " mota(s)" : "", est.atrelados ? est.atrelados + " atrelado(s)" : "", est.caes ? est.caes + " cão/cães" : "", o.luz ? "eletricidade" : "", o.acsi ? "cartão ACSI/ADAC CampCard/CKE" : "", $("#c-cartao10")?.checked ? "cartão Siesta Camper/Mundo Campista" : "", $("#c-ciclista")?.checked ? "ciclista" : ""].filter(Boolean).join(", ");
     const msg = "Olá! Gostaria de reservar campismo no Salema Eco Camp.\n" +
       "Chegada: " + fmt(chegada) + " · Saída: " + fmt(saida) + " (" + n + " noites)\n" +
       "Pessoas: " + quem + "\n" +

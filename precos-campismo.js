@@ -32,13 +32,14 @@ window.PRECOS_CAMPISMO = {
   ],
   // descontos
   estadaLonga: [
-    // estadas com mais de 3 noites: desconto nas noites deste período,
+    // estadas a partir de 3 noites (Sanda, 31 de dezembro de 2026): desconto nas noites deste período,
     // só nos extras (pessoas e cães); a parcela não tem desconto (Sanda, 30 de dezembro de 2026)
     {de:"11-01", ate:"04-15", pct:22, soExtras:true},
     {de:"04-16", ate:"05-31", pct:10, soExtras:true}
   ],
-  // os descontos nunca incidem na eletricidade
-  familiaPct: 10,           // famílias com 3 crianças até aos 11 anos (não com cartão ACSI)
+  // descontos de 10% suspensos até a Sanda os definir (31 de dezembro de 2026): a receção aplica-os à mão.
+  // Para voltar a ligar: família 10, e repor em calculadora.html as caixas c-ciclista e c-cartao10.
+  familiaPct: 0,            // famílias com 3 crianças até aos 11 anos (não com cartão ACSI)
   ciclistaPct: 10,          // ciclistas com tenda (não acumulável)
   cartao10Pct: 10           // cartões Siesta Camper e Mundo Campista: 10%, exceto eletricidade (não acumulável)
 };
