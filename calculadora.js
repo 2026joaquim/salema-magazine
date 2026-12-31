@@ -78,15 +78,18 @@
     return {e, acsi: o.acsi && acsiValido(d), linhas: L};
   }
 
+  /* o desconto de estada longa conta só nos extras: pessoas e cães (nunca na parcela nem na eletricidade) */
+  const EXTRAS = new Set(["Adultos", "Crianças dos 6 aos 11 anos", "Cães"]);
+
   function calcularCom(o, modo){ // modo: "estada", "familia", "ciclista" ou "cartao10" — os descontos nunca se juntam
     const noites = noitesDe(o.chegada, o.n);
     const soma = new Map(); let bruto = 0, descEstada = 0, descFamilia = 0, descCiclista = 0, descCartao = 0; const epocas = new Set(); let noitesAcsi = 0;
     noites.forEach(d => {
       const r = noite(d, o); epocas.add(r.e); if (r.acsi) noitesAcsi++;
-      let baseEstada = 0, baseGeral = 0;
+      let baseEstada = 0, baseGeral = 0, baseExtras = 0;
       r.linhas.forEach(([nome, v, desc, luz]) => {
         soma.set(nome, (soma.get(nome) || 0) + v); bruto += v;
-        if (desc && !r.acsi) { baseGeral += v; if (!luz) baseEstada += v; }
+        if (desc && !r.acsi) { baseGeral += v; if (!luz) baseEstada += v; if (EXTRAS.has(nome)) baseExtras += v; }
       });
       if (r.acsi) return;
       if (modo === "ciclista") { descCiclista += baseGeral * P.ciclistaPct / 100; return; }
@@ -94,7 +97,7 @@
       if (modo === "cartao10") { descCartao += baseEstada * P.cartao10Pct / 100; return; } // exceto eletricidade
       if (o.n > 3) {
         const p = P.estadaLonga.find(x => dentro(md(d), x.de, x.ate));
-        if (p) { const base = p.semEletricidade ? baseEstada : baseGeral; descEstada += base * p.pct / 100; }
+        if (p) { const base = p.soExtras ? baseExtras : (p.semEletricidade ? baseEstada : baseGeral); descEstada += base * p.pct / 100; }
       }
     });
     const total = bruto - descEstada - descFamilia - descCiclista - descCartao;
@@ -143,7 +146,7 @@
     const tb = $("#r-linhas"); tb.replaceChildren();
     const linha = (a, b, cls, nota) => { const tr = document.createElement("tr"); if (cls) tr.className = cls; const t1 = document.createElement("td"); t1.textContent = a; if (nota) { const s = document.createElement("small"); s.textContent = nota; t1.append(s); } const t2 = document.createElement("td"); t2.textContent = b; tr.append(t1, t2); tb.append(tr); };
     r.soma.forEach((v, nome) => linha(nome, eur(v), "", nome.startsWith("Cartão") ? r.noitesAcsi + (r.noitesAcsi === 1 ? " noite" : " noites") : (nome === "Taxa de gestão de resíduos" ? "0,30 € por pessoa e por noite" : "")));
-    if (r.descEstada) linha("Desconto de estada longa", "− " + eur(r.descEstada), "desc", "Mais de 3 noites, de novembro a maio");
+    if (r.descEstada) linha("Desconto de estada longa", "− " + eur(r.descEstada), "desc", "Só nas pessoas e nos cães, em mais de 3 noites, de novembro a maio");
     if (r.descFamilia) linha("Desconto de família (10%)", "− " + eur(r.descFamilia), "desc", "3 ou mais crianças até aos 11 anos");
     if (r.descCiclista) linha("Desconto de ciclista (10%)", "− " + eur(r.descCiclista), "desc");
     if (r.descCartao) linha("Desconto Siesta Camper / Mundo Campista (10%)", "− " + eur(r.descCartao), "desc", "Exceto eletricidade");

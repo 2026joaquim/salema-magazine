@@ -32,9 +32,10 @@ window.PRECOS_CAMPISMO = {
   ],
   // descontos
   estadaLonga: [
-    // estadas com mais de 3 noites: desconto nas noites deste período
-    {de:"11-01", ate:"04-15", pct:22, semEletricidade:true},
-    {de:"04-16", ate:"05-31", pct:10, semEletricidade:true}
+    // estadas com mais de 3 noites: desconto nas noites deste período,
+    // só nos extras (pessoas e cães); a parcela não tem desconto (Sanda, 30 de dezembro de 2026)
+    {de:"11-01", ate:"04-15", pct:22, soExtras:true},
+    {de:"04-16", ate:"05-31", pct:10, soExtras:true}
   ],
   // os descontos nunca incidem na eletricidade
   familiaPct: 10,           // famílias com 3 crianças até aos 11 anos (não com cartão ACSI)
