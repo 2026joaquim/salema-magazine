@@ -238,6 +238,7 @@ window.SHUTTLE_SUSPENSO=true;
    (no inverno escreve-se com Z no fim, ex.: "2026-11-11T19:00:00Z"; no verão, +01:00). */
 window.AVISOS=[
   ...(window.SHUTTLE_SUSPENSO?[{data:"2026-12-27", tipo:"alerta", setor:"Shuttle e transfers suspensos", texto:"A nossa carrinha está avariada. Por agora, não há shuttle para a Praia da Salema nem transfers para outras praias. A Praia da Salema fica a cerca de 1,2 km do parque, a pé. Avisamos aqui assim que a carrinha voltar."}]:[]),
+  {data:"2026-12-31", ate:"2027-01-01", tipo:"info", setor:"What a Faca no parque", icone:"🍴", quando:"Sexta-feira, 1 de janeiro", texto:"A Anastasia e a carrinha de comida What a Faca costumam estar cá às terças. Esta semana vêm também na sexta-feira, 1 de janeiro. Passe por lá!"},
   {data:"2026-12-13", ate:"2027-01-04", tipo:"laranja", setor:"Horário da loja e da receção", icone:"🕔", quando:"Fecham às 17:00", texto:"A loja e a receção encerram às 17h00. Depois dessa hora, ligue para o serviço noturno: +351 926 636 033."},
   {data:"2026-12-13", ate:"2026-12-26", tipo:"laranja", setor:"Sem pão fresco no Natal", icone:"🥖", quando:"25 e 26 de dezembro", texto:"Nos dias 25 e 26 de dezembro não haverá pão fresco disponível."},
   {data:"2026-12-22", ate:"2027-01-02", tipo:"laranja", setor:"Pão fresco no Ano Novo", icone:"🥖", quando:"1 e 2 de janeiro", texto:"No dia 1 de janeiro não haverá pão fresco disponível. No dia 2, só há produtos da Pão Nicolay."},
